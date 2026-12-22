@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-## 1.1.1 - 2026-12-23
+## 1.2.0 - 2026-12-23
+
+- Identify characters missing from the generated font in sample text and jump to unwritten characters in the current selection.
+- Give project import, reset, and editable backup actions a clearer visual hierarchy.
 
 - Align the bilingual header, Help, and desktop footer with the Browser Kitty apps. Keep build information under the final About disclosure in Help.
 - Bring character selection and writing forward, while preserving the mobile tabs, canvas, local project backups, and TrueType export.

@@ -1,5 +1,13 @@
 # APP_SPEC.md
 
+## v1.2.0 — Trial-text character coverage
+
+- Use the actual code points from the current generated TTF mapping. A glyph removed from the active selection is not included, even if its strokes are retained in the project. The Characters in TTF count includes the automatically mapped regular space but excludes the unmapped .notdef glyph.
+- For each distinct missing code point, distinguish selected characters without an output glyph, supported characters not selected, and unsupported code points. Offer direct navigation only for the first group, never auto-editing the selection or glyph data.
+- Treat U+0020 as an automatically mapped space; ignore tabs and line breaks as layout. Scan all text in a single pass and render at most 12 examples per group with an overflow count.
+- Do not show stale coverage while the font is generating, errored, or absent. Preserve a typed or intentionally empty sample through a language switch and view changes. The sample is reset on project replacement and is never serialized.
+- This is a code-point coverage check, not a guarantee about shaping or rendering in every external application. Unmapped code points can still display in the browser's fallback font. TTF generation and project schema do not change.
+
 ## v1.1.1 — Browser Kitty workspace and Help
 
 - Enter character selection directly. Retain the local-processing badge at the upper right of the desktop work area, the three-step navigation, and the smartphone drawing controls and file picker.
@@ -40,7 +48,7 @@
 ## 1. Product identity
 
 - **Name:** Handwriting Font Maker / 手書きフォントメーカー
-- **Version:** 1.1.1
+- **Version:** 1.2.0
 - **One-sentence purpose:** Write selected characters in the browser and export them as a TrueType font without uploading handwriting data.
 - **Primary users:** People who want a small personal handwriting font for documents, labels, prototypes, or web experiments.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`, with the root `handwriting-font-maker.html` generated as an exact readable-download alias

@@ -6,6 +6,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const {exerciseProject} = require('./font-project.browser.cjs');
+const {runTrialCoverage} = require('./trial-coverage.browser.cjs');
 const buildSelector = '#helpDialog .build-details';
 const config = require('../app.config.json');
 
@@ -292,6 +293,10 @@ async function main() {
       ['dist/index.html','en',false], ['dist/index.html','ja',true],
       ['dist/index.self-extract.html','ja',false], ['dist/index.self-extract.html','en',true]
     ]) await exerciseProject(browser, pathToFileURL(path.resolve(__dirname,'..',file)).href,language,mobile);
+    for (const [file,language,mobile,failure] of [
+      ['dist/index.html','en',false,true], ['dist/index.html','ja',true,false],
+      ['dist/index.self-extract.html','ja',false,false], ['dist/index.self-extract.html','en',true,false]
+    ]) await runTrialCoverage(browser, pathToFileURL(path.resolve(__dirname,'..',file)).href,language,mobile,failure);
   } finally {
     await browser.close();
   }

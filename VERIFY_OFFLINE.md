@@ -13,7 +13,7 @@ Handwriting Font Maker is intended to run without runtime network access after t
 7. Draw each character with the mouse, touch, or pen.
 8. Confirm Undo, Redo, Clear, and Clear → Undo work.
 9. Confirm the generated-font status becomes ready and the preview changes to the generated TTF.
-10. Open **Review & save / 確認・保存** and type a sentence containing the completed characters.
+10. Open **Review & save / 確認・保存**. Type a drawn character twice, an unwritten selected character, a character outside the selection, and an unsupported character such as 😀. Confirm the original sentence stays visible and only the unique missing characters appear in their respective groups. A regular space is included in the font and line breaks and tabs are not counted. Activate the selected missing character with the keyboard, draw it, go back to the preview, and confirm that it no longer appears in the missing list.
 11. Change the output filename, save the TTF, and confirm the filename is sanitized correctly.
 12. Open the saved TTF in a font viewer or parser and confirm the completed characters are present.
 13. Save an editable `.handfont.json` backup. Try importing malformed JSON, then a valid backup; cancel the replacement when prompted and verify the current work is unchanged. Confirm a valid import restores the strokes.
