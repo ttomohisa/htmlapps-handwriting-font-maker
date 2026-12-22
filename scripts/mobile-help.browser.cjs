@@ -5,7 +5,24 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = '.build-section details';
+const {exerciseProject} = require('./font-project.browser.cjs');
+const {runTrialCoverage} = require('./trial-coverage.browser.cjs');
+const buildSelector = '#helpDialog .build-details';
+const config = require('../app.config.json');
+
+async function headerStyleAndFit(page, label) {
+  const info = await page.locator('#brandName').evaluate(el => {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const box = document.querySelector('.brand').getBoundingClientRect();
+    const header = document.querySelector('.app-header').getBoundingClientRect();
+    const controls = document.querySelector('.header-actions').getBoundingClientRect();
+    const style = getComputedStyle(el);
+    return { font: [style.fontFamily,style.fontSize,style.fontWeight,style.lineHeight],
+      fits: [...range.getClientRects()].every(r => r.left >= box.left - 1 && r.right <= Math.min(box.right,controls.left)+1 && r.top >= header.top && r.bottom <= header.bottom) };
+  });
+  assert.ok(info.fits, label + ': complete header title fits without overlapping controls');
+  return info.font;
+}
 
 
 async function prepareApp(page,width,label){
@@ -116,6 +133,26 @@ async function smoke(page,results,file){
  console.log('PASS synthetic pointer strokes for four glyphs to edited-name TTF and native FontFace reload '+file);
 }
 
+async function checkVisibleKeyboardTargets(page, selectors, label) {
+  const remaining = new Set(selectors);
+  await page.locator('#helpButton').focus();
+  for (let i = 0; i < 55 && remaining.size; i++) {
+    await page.keyboard.press('Tab');
+    const selector = await page.evaluate(list => list.find(s => document.activeElement?.matches(s)), [...remaining]);
+    if (!selector) continue;
+    // A focusable control can still be hidden by the sticky header or either dock.
+    await page.waitForFunction(s => {
+      const el = document.querySelector(s);
+      const r = el.getBoundingClientRect();
+      const x = Math.round((r.left + r.right) / 2), y = Math.round((r.top + r.bottom) / 2);
+      const shown = document.elementFromPoint(x, y);
+      return r.width > 0 && r.height > 0 && shown && (shown === el || el.contains(shown));
+    }, selector, { timeout: 2500 }).catch(() => assert.fail(label + ': Tab focused an obscured ' + selector));
+    remaining.delete(selector);
+  }
+  assert.deepEqual([...remaining], [], label + ': keyboard reached every planned control');
+}
+
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
@@ -124,7 +161,7 @@ async function main() {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'handwriting-font-maker.html']) {
       for (const language of ['ja', 'en']) {
         for (const [width, height] of [[1360, 900], [521, 568], [520, 568], [360, 640], [320, 568], [393, 252]]) {
-          const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce' });
+          const context = await browser.newContext({ viewport: { width, height }, locale: language, hasTouch: width===320, reducedMotion: 'reduce', offline:true });
           const page = await context.newPage();
           const errors = [], requests = [];
           page.on('pageerror', error => errors.push(error.message));
@@ -135,15 +172,18 @@ async function main() {
             await page.goto(pathToFileURL(path.resolve(__dirname, '..', file)).href);
             await page.locator('#helpButton').waitFor();
             if (await page.locator('html').getAttribute('lang') !== language) await page.locator('#languageButton').click();
-            await page.locator('#languageButton').click();await page.locator('#languageButton').click();
+            const type = await headerStyleAndFit(page,label);
+            await page.locator('#languageButton').click();
+            assert.deepEqual(await headerStyleAndFit(page,label), type, label + ': identical header typography across languages');
+            await page.locator('#languageButton').click();
             assert.equal(await page.locator('html').getAttribute('lang'),language,label+': repeated language toggles');
-            assert.equal(await page.locator('#heroTitle').textContent(),language==='ja'?'書いた文字をそのままフォントへ':'Turn your handwriting into a font',label+': clear heading');
-            assert.equal(await page.locator('.page-intro p').textContent(),language==='ja'
-              ? '画面に文字を手書きして、フォントを作れます。できたフォントはTTFファイルとして保存できます。'
-              : 'Draw letters or characters on the screen to create a font. Save it as a TTF file.',label+': plain-language introduction');
+            assert.equal(await page.locator('#brandName').textContent(), language === 'ja' ? config.nameJa : config.name, label);
+            assert.ok(!(await page.locator('header').innerText()).includes(config.version), label + ': no header version');
+            const setupTop = await page.locator('#setupTitle').boundingBox();
+            assert.ok(setupTop && setupTop.y < height, label + ': setup begins on the first screen');
             assert.equal(await page.locator('#customTextInput').getAttribute('placeholder'),language==='ja'?'例：ありがとう、またね！':'Example: Happy birthday!',label+': character example');
             assert.equal(await page.locator('#reviewText').getAttribute('placeholder'),language==='ja'?'今日はいい天気です。':'Hello! Have a nice day.',label+': preview example');
-            for(const id of ['buildVersion','builtAt','dependencyCount']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
+            for(const id of ['buildVersion','builtAt','appLicenseText']){assert.equal(await page.locator('#'+id).count(),1,label+': unique metadata after toggles');assert.ok(!['','—','-'].includes((await page.locator('#'+id).textContent()).trim()),label+': populated metadata after toggles');}
             assert.equal(await page.locator('[data-i18n="localBadge"]').textContent(), language === 'en' ? 'Fully local processing' : '完全ローカル処理', label);
             assert.equal(await page.locator('.local-badge').isVisible(),width>720,label+': badge visibility follows desktop/mobile');
             if(width>720)assert.ok(await page.locator('.local-badge').evaluate(el => {
@@ -164,21 +204,29 @@ async function main() {
             assert.ok(await body.evaluate(el => el.lastElementChild.contains(document.querySelector('#buildVersion'))), label + ': build is final body child');
             assert.equal(await page.locator(buildSelector).count(), 1, label);
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
-            for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
+            for (const id of ['buildVersion', 'builtAt', 'appLicenseText']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector+' > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
-              assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
-              assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
+              assert.equal(await page.locator('#buildVersion').innerText(), 'v'+config.version, label);
+              const build = await page.evaluate(() => window.StandaloneAssets.manifest.generatedAtUtc);
+              assert.ok(Number.isFinite(Date.parse(build)), label + ': artifact has a real build timestamp');
+              assert.equal(Date.parse(await page.locator('#builtAt').getAttribute('datetime')), Date.parse(build), label + ': About matches actual build UTC');
+              assert.match(await page.locator('#builtAt').innerText(), /UTC|Z/, label + ': timestamp timezone visible');
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = page.locator('#helpDialog .license-details > summary');
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
-            console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');
+            await finalItem.focus();
+            await page.keyboard.press('Enter');
+            assert.ok(await page.locator('#appLicenseText').isVisible(), label + ': full MIT license accessible by keyboard');
+            assert.ok((await page.locator('#appLicenseText').textContent()).includes('Copyright (c) 2026 ttomohisa'), label);
+            await page.keyboard.press('Enter');
+            assert.ok(!(await page.locator('#appLicenseText').isVisible()), label + ': close license without closing Help');
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');
             const headerBox = await page.locator('#helpDialog .dialog-header').boundingBox();
             assert.ok(headerBox && headerBox.x >= 0 && headerBox.x + headerBox.width <= width && headerBox.y >= 0 && headerBox.y + headerBox.height <= height, label + ': header visible');
@@ -197,18 +245,38 @@ async function main() {
             assert.equal(await page.evaluate(() => scrollY), beforeScroll, label + ': background locked');
             await page.keyboard.press('Escape');
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': Escape');
+            assert.equal(await page.evaluate(()=>document.activeElement.id), 'helpButton', label+': focus returns to opener');
             await page.locator('#helpButton').click();
             await page.locator('#closeHelpButton').click();
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': reopen and Close');
             await page.locator('#helpButton').click();
-            await page.mouse.click(2, 1);
-            assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
-            if(file!=='handwriting-font-maker.html' && language==='ja' && width===360) await smoke(page,results,file);
-            else if(file==='dist/index.html' && language==='ja' && [320,393].includes(width)){
-              await page.locator('#startWritingButton').click();
-              await checkWritingDock(page,label+': short viewport');
-              await checkEditToolbar(page,label+': short viewport');
+            await page.locator('#helpTitle').click();
+            assert.ok(await page.locator('#helpDialog').isVisible(), label + ': clicks on dialog content stay open');
+            const title = await page.locator('#helpTitle').boundingBox();
+            const inside = [title.x + 5, title.y + 5];
+            for(const [from,to] of [[inside,[2,1]],[[2,1],inside]]){
+              await page.mouse.move(...from);await page.mouse.down();await page.mouse.move(...to,{steps:3});await page.mouse.up();
+              assert.ok(await page.locator('#helpDialog').isVisible(), label + ': crossing the backdrop while dragging does not dismiss');
             }
+            if(width===320) await page.touchscreen.tap(2,1);
+            else await page.mouse.click(2, 1);
+            assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
+            if (width === 320 || width === 393) {
+              await checkVisibleKeyboardTargets(page, ['#fontNameInput', '#customTextInput'], label + ': Setup');
+              await page.locator('#startWritingButton').click();
+              await checkVisibleKeyboardTargets(page, [
+                '#guideCharacterToggle', '#openGlyphPickerButton', '#drawCanvas', '#penWidthInput',
+                '#mobilePreviewDetails > summary', '#mobileBackupDetails > summary'
+              ], label + ': Write');
+              if (file === 'dist/index.html' && language === 'ja') {
+                await page.locator('#mobileTabSetup').click();
+                await page.locator('#startWritingButton').click();
+                await checkWritingDock(page, label + ': short viewport');
+                await checkEditToolbar(page, label + ': short viewport');
+              }
+              console.log('PASS visible native keyboard focus through setup and writing ' + label);
+            }
+            if (file !== 'handwriting-font-maker.html' && language === 'ja' && width === 360) await smoke(page, results, file);
             assert.deepEqual(errors, [], label + ': console errors');
             assert.deepEqual(requests, [], label + ': external runtime requests');
             console.log('PASS ' + label);
@@ -221,6 +289,14 @@ async function main() {
         }
       }
     }
+    for (const [file,language,mobile] of [
+      ['dist/index.html','en',false], ['dist/index.html','ja',true],
+      ['dist/index.self-extract.html','ja',false], ['dist/index.self-extract.html','en',true]
+    ]) await exerciseProject(browser, pathToFileURL(path.resolve(__dirname,'..',file)).href,language,mobile);
+    for (const [file,language,mobile,failure] of [
+      ['dist/index.html','en',false,true], ['dist/index.html','ja',true,false],
+      ['dist/index.self-extract.html','ja',false,false], ['dist/index.self-extract.html','en',true,false]
+    ]) await runTrialCoverage(browser, pathToFileURL(path.resolve(__dirname,'..',file)).href,language,mobile,failure);
   } finally {
     await browser.close();
   }

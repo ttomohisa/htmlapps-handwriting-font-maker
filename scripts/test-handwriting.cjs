@@ -166,8 +166,8 @@ for (const language of ['ja', 'en']) {
     assert.equal(h.$('#helpButton').getAttribute('aria-label'), help);
     assert.equal(h.$('#helpButton').title, help);
     assert.equal(h.document.querySelector('[data-i18n="helpLanguage"]'), null);
-    assert.equal(h.$('[data-i18n="brandMeta"]').textContent, language === 'ja' ? '手書きからTTFフォントを作成' : 'Create TTF fonts from handwriting');
-    assert.ok(h.$('[data-i18n="helpQualityTitle"]').textContent.includes(`v${h.read('APP_CONFIG.version')}`));
+    assert.equal(h.$('#brandName').textContent, language === 'ja' ? '手書きフォントメーカー' : 'Handwriting Font Maker');
+    assert.equal(h.$('#buildVersion').textContent, 'v' + h.read('APP_CONFIG.version'));
     assert.ok(!h.run('t', 'unsupported', 1).includes('v1.0.0'));
     for (const element of h.document.querySelectorAll('[data-i18n]')) assert.ok(!element.textContent.includes('v1.0.0'), `Stale version: ${element.getAttribute('data-i18n')}`);
     assert.equal(h.$('[data-i18n="localBadge"]').textContent, language === 'ja' ? '完全ローカル処理' : 'Fully local processing');

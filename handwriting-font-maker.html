@@ -84,11 +84,10 @@
     }
     .brand-mark svg { width: 100%; height: 100%; display: block; }
     .brand-copy { min-width: 0; }
-    .brand-name { margin: 0; font-size: 17px; line-height: 1.2; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-name { margin: 0; font: 650 17px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -.015em; overflow-wrap: anywhere; }
     .brand-meta { margin: 2px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .version-badge { display: inline-flex; align-items: center; margin-left: 7px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface-muted); font-size: 11px; font-weight: 650; vertical-align: 2px; }
-    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .language-button { padding: 5px 1px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; cursor: pointer; }
+    .header-actions { flex: 0 0 auto; margin-left: auto; display: flex; align-items: center; gap: 2px; }
+    .language-button { min-width: 44px; min-height: 44px; padding: 5px 3px; border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; cursor: pointer; }
     .language-button:hover { color: var(--text); }
     .icon-button {
       display: inline-grid;
@@ -105,35 +104,34 @@
     .icon-button:hover:not(:disabled) { border-color: var(--line-strong); background: var(--surface-hover); }
     .icon-button:active:not(:disabled) { transform: translateY(1px); }
     .icon-button svg { width: 18px; height: 18px; display: block; }
-    .header-icon-button { width: auto; height: auto; padding: 5px 1px; border: 0; border-radius: 0; background: transparent; color: var(--muted); }
-    .header-icon-button:hover { border-color: transparent; background: transparent; color: var(--text); }
+    .header-icon-button { width: 44px; height: 44px; padding: 5px 1px; border: 0; border-radius: 0; background: transparent; color: var(--muted); }
+    .header-icon-button svg { width: 20px; height: 20px; }
+    .header-icon-button:hover:not(:disabled) { border-color: transparent; background: transparent; color: var(--text); }
     .main { width: min(1180px, 100%); margin: 0 auto; padding: 22px clamp(14px, 2.8vw, 30px) 54px; }
-    .page-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 0 2px 18px; }
-    .page-intro h1 { margin: 0; font-size: clamp(21px, 3vw, 27px); line-height: 1.3; letter-spacing: -.025em; }
-    .page-intro p { margin: 5px 0 0; max-width: 760px; color: var(--muted); font-size: 13px; }
+    .workflow-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
     .local-badge { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin-top: 3px; padding: 7px 0; border: 0; border-radius: 0; color: var(--accent); background: transparent; font-size: 12px; font-weight: 500; white-space: nowrap; }
     .local-badge svg { width: 15px; height: 15px; display: block; }
-    .shell { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); }
-    .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-muted); }
-    .step-tab { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 7px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 750; cursor: pointer; }
-    .step-tab[aria-current="step"] { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+    .shell { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .stepper { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    .step-tab { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 2px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .step-tab[aria-current="step"] { color: var(--accent); border-bottom-color: var(--accent); }
     .step-tab:disabled { cursor: not-allowed; }
     .step-number { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 11px; }
     .step-tab[aria-current="step"] .step-number { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .app-panel { padding: 20px; }
+    .app-panel { padding: clamp(18px, 2.5vw, 32px); }
     .app-panel[hidden] { display: none; }
     .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
     .panel-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
     .panel-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
     .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .write-head-copy { min-width: min(100%, 360px); flex: 1 1 360px; }
-    .write-progress-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; color: var(--muted); font-size: 12px; }
+    .write-progress-meta { width: min(430px, 100%); display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; color: var(--muted); font-size: 12px; }
     .write-progress-meta strong { color: var(--text); font-weight: 760; }
     .write-progress-track { position: relative; width: min(430px, 100%); height: 6px; margin-top: 7px; overflow: hidden; border-radius: 999px; background: var(--surface-muted); }
     .write-progress-fill { display: block; width: 0%; height: 100%; border-radius: inherit; background: var(--accent); transition: width .18s ease; }
     .write-panel-actions { align-items: center; justify-content: flex-end; }
     .button.compact { min-height: 38px; padding: 7px 10px; font-size: 12px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 13px; font-weight: 720; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); font-size: 13px; font-weight: 650; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
     .button[hidden] { display: none; }
     .button:hover:not(:disabled) { border-color: var(--line-strong); background: var(--surface-hover); }
     .button:active:not(:disabled) { transform: translateY(1px); }
@@ -141,26 +139,39 @@
     .button.primary:hover:not(:disabled) { border-color: var(--accent-hover); background: var(--accent-hover); }
     .button.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 28%, var(--line)); }
     .button svg { width: 17px; height: 17px; }
-    .field-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 18px; }
-    .field-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .setup-panel-head { align-items: center; }
+    .project-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+    .setup-project-actions { justify-content: flex-end; }
+    .project-action {
+      min-width: 0; max-width: 100%; min-height: 44px; padding: 7px 9px;
+      justify-content: flex-start; text-align: start;
+      border: 0; background: transparent; color: var(--accent);
+    }
+    .project-action svg { flex: 0 0 auto; }
+    .project-action.secondary { color: var(--muted); }
+    .project-action:hover:not(:disabled) { background: var(--surface-muted); color: var(--accent-hover); }
+    .field-grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(20px, 4vw, 52px); }
+    .field-card { min-width: 0; }
     .field-card h3 { margin: 0 0 12px; font-size: 15px; }
+    .settings-heading { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
     .field { display: grid; gap: 7px; }
     .field + .field { margin-top: 16px; }
     .field-label { font-size: 12px; font-weight: 760; color: var(--text); }
     .field-help { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .text-input, .custom-text { width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+    .text-input, .custom-text { width: 100%; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--text); }
     .text-input { min-height: 44px; padding: 9px 11px; }
     .custom-text { min-height: 118px; padding: 11px 12px; resize: vertical; line-height: 1.6; }
     .text-input:hover, .custom-text:hover { border-color: var(--line-strong); }
-    .set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .check-card { position: relative; display: flex; align-items: flex-start; gap: 10px; min-height: 62px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); cursor: pointer; }
-    .check-card:hover { border-color: var(--line-strong); background: var(--surface-hover); }
-    .check-card:has(input:checked) { border-color: color-mix(in srgb, var(--accent) 44%, var(--line)); background: var(--accent-soft); }
-    .check-card input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+    .set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+    .check-card { display: flex; align-items: center; gap: 9px; min-height: 60px; padding: 8px 5px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .check-card:hover { background: var(--surface-muted); }
+    .check-card:has(input:checked) .check-name { color: var(--accent); }
+    .check-card input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
     .check-copy { min-width: 0; }
-    .check-name { display: block; font-size: 13px; font-weight: 760; }
-    .check-count { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
-    .selection-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-muted); }
+    .check-name { display: block; font-size: 13px; font-weight: 650; }
+    .check-count { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .set-specimen { margin-left: auto; padding-left: 3px; color: var(--muted); font: 20px/1.15 Georgia, "Yu Mincho", serif; }
+    .selection-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
     .selection-count { font-size: 13px; }
     .selection-count strong { font-size: 18px; color: var(--accent); }
     .selection-note { color: var(--muted); font-size: 12px; }
@@ -168,8 +179,8 @@
     .inline-warning[hidden] { display: none; }
     .inline-warning svg { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; }
     .write-layout { display: grid; grid-template-columns: 190px minmax(320px, 1fr) minmax(230px, .7fr); gap: 14px; align-items: stretch; }
-    .glyph-sidebar, .drawing-card, .preview-card { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-    .glyph-sidebar { display: flex; flex-direction: column; max-height: 650px; overflow: hidden; }
+    .glyph-sidebar, .drawing-card, .preview-card { min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+    .glyph-sidebar { display: flex; flex-direction: column; max-height: 650px; overflow: hidden; background: var(--surface); }
     .side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 10px; border-bottom: 1px solid var(--line); }
     .side-head strong { font-size: 13px; }
     .side-head span { color: var(--muted); font-size: 11px; }
@@ -186,12 +197,18 @@
     .project-backup-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-bottom: 14px; }
     .project-backup-bar .field { min-width: 0; margin: 0; }
     @media (max-width: 700px) { .project-backup-bar { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+    @media (min-width: 721px) {
+      .project-backup-bar { grid-template-columns: minmax(0, max-content) auto; justify-content: start; align-items: center; gap: 8px; margin-bottom: 18px; }
+      .project-backup-bar .field { display: grid; grid-template-columns: auto minmax(150px, 320px); align-items: center; gap: 10px; }
+      /* The same advice is in Help. Keep the input description for assistive technology. */
+      .project-backup-bar .backup-hint { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
     .backup-hint { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
     .glyph-button:hover { border-color: var(--line-strong); background: var(--surface-hover); }
     .glyph-button.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); background: var(--accent-soft); }
     .glyph-button.done::after { content: ''; position: absolute; right: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .glyph-button.warning::after { background: var(--warning); box-shadow: 0 0 0 2px var(--warning-soft); }
-    .drawing-card { padding: 14px; }
+    .drawing-card { padding: 0; border: 0; }
     .drawing-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .drawing-title-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
     .guide-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 720; cursor: pointer; user-select: none; }
@@ -202,7 +219,7 @@
     .current-char { font-size: 30px; line-height: 1; font-weight: 650; }
     .current-code { color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .mobile-glyph-list-button { display: none; }
-    .canvas-frame { position: relative; width: min(100%, 560px); margin: 0 auto; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.015); }
+    .canvas-frame { position: relative; width: min(100%, 560px); margin: 0 auto; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 5px; background: #fff; }
     #drawCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
     .canvas-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 28px); padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--muted); font-size: 11px; pointer-events: none; white-space: nowrap; opacity: .9; }
     .canvas-hint.hidden { opacity: 0; }
@@ -213,7 +230,7 @@
     .pen-row input[type="range"] { width: 100%; accent-color: var(--accent); }
     .pen-value { min-width: 42px; text-align: right; color: var(--muted); font-size: 11px; }
     .nav-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; }
-    .preview-card { display: flex; flex-direction: column; padding: 14px; }
+    .preview-card { display: flex; flex-direction: column; padding: 0 0 0 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
     .preview-card h3 { margin: 0; font-size: 14px; }
     .preview-help { margin: 3px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .preview-glyph { display: grid; place-items: center; min-height: 160px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-muted); font-family: "HandFontPreview", sans-serif; font-size: 88px; line-height: 1; overflow: hidden; }
@@ -250,18 +267,34 @@
     .quality-summary-copy strong { display: block; font-size: 11px; }
     .quality-summary-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; line-height: 1.45; }
     .quality-summary.warning .quality-summary-copy strong { color: #654b00; }
-    .quality-summary .button { min-height: 36px; padding: 6px 10px; flex: 0 0 auto; }
+    .quality-summary .button { min-height: 40px; padding: 6px 10px; flex: 0 0 auto; }
     .metric.warning strong { color: var(--warning); }
     .export-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 16px; }
-    .review-card, .export-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .review-card, .export-card { min-width: 0; }
+    .export-card { padding-left: 22px; border-left: 1px solid var(--line); }
     .review-card h3, .export-card h3 { margin: 0; font-size: 15px; }
     .review-card p, .export-card p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
     .review-text { width: 100%; min-height: 88px; margin-top: 13px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 10px; resize: vertical; line-height: 1.6; }
+    .review-coverage { margin-top: 12px; }
+    .review-card .review-coverage-status { margin: 0; }
+    .review-coverage[data-state="missing"] .review-coverage-status { color: var(--text); font-weight: 650; }
+    .trial-coverage-groups { display: grid; gap: 10px; margin-top: 9px; }
+    .trial-coverage-groups[hidden], .trial-coverage-group[hidden] { display: none; }
+    .trial-coverage-group { border-top: 1px solid var(--line); padding-top: 8px; }
+    .trial-coverage-group h4 { margin: 0; font-size: 12px; }
+    .review-card .trial-coverage-group p { margin: 2px 0 4px; }
+    .trial-character-list { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
+    .trial-character-list li { display: grid; align-items: center; min-height: 32px; }
+    .trial-character-list bdi { overflow-wrap: anywhere; }
+    .trial-character-button { display: inline-flex; align-items: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); cursor: pointer; }
+    .trial-character-button:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .trial-character-overflow { color: var(--muted); font-size: 12px; }
     .review-font { margin-top: 12px; padding: 18px; min-height: 150px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-muted); font-family: "HandFontPreview", sans-serif; font-size: 32px; line-height: 1.7; overflow-wrap: anywhere; }
     .completion-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
     .metric { padding: 10px; border-radius: 10px; background: var(--surface-muted); }
     .metric strong { display: block; font-size: 19px; }
     .metric span { color: var(--muted); font-size: 10px; }
+    .filename-control:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
     .filename-control { display: flex; align-items: center; width: 100%; min-height: 44px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .filename-input { min-width: 0; flex: 1 1 auto; height: 42px; padding: 8px 0 8px 11px; border: 0; outline: 0; background: transparent; }
     .filename-extension { flex: 0 0 auto; padding: 0 11px 0 4px; color: var(--muted); font-size: 12px; }
@@ -269,22 +302,39 @@
     .project-data-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
     .project-data-section h4 { margin: 0; font-size: 14px; }
     .project-data-section p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .project-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
-    .project-actions .button { justify-content: center; min-height: 42px; }
+    .export-project-actions { margin-top: 7px; }
     .panel-actions { flex-wrap: wrap; }
     .export-meta { display: grid; gap: 7px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
     .meta-row { display: flex; justify-content: space-between; gap: 12px; }
     .meta-row strong { color: var(--text); font-weight: 650; text-align: right; }
-    .build-section { margin-top: 14px; padding: 0 2px; }
-    .build-section details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-    .build-section summary { padding: 12px 14px; cursor: pointer; font-size: 12px; font-weight: 700; }
-    .build-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 14px 14px; }
-    .build-item { padding: 9px 10px; border-radius: 9px; background: var(--surface-muted); }
-    .build-item span { display: block; color: var(--muted); font-size: 10px; }
-    .build-item strong { display: block; margin-top: 2px; font-size: 12px; overflow-wrap: anywhere; }
-    footer { width: min(1180px, 100%); margin: 0 auto; padding: 0 clamp(14px, 2.8vw, 30px) 28px; color: var(--muted); font-size: 12px; text-align: left; }
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd.build-time { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--focus);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     .app-toast { position: fixed; z-index: 80; left: 50%; bottom: 20px; display: flex; align-items: center; gap: 12px; max-width: min(440px, calc(100vw - 36px)); padding: 10px 12px 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-md); opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
-    .app-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .app-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    /* Status-only notices must not cover the project actions on small screens. */
+    .app-toast.show .app-toast-action:not([hidden]) { pointer-events: auto; }
     .app-toast-message { min-width: 0; flex: 1 1 auto; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
     .app-toast-action { flex: 0 0 auto; min-height: 34px; padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--accent); font-size: 12px; font-weight: 800; cursor: pointer; }
     .app-toast-action:hover { background: var(--surface-hover); }
@@ -310,7 +360,8 @@
     .app-confirm-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px 13px; border-bottom: 1px solid var(--line); }
     .app-confirm-title { margin: 0; font-size: 17px; }
     .app-confirm-close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
-    .dialog-close { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+    .dialog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+    .dialog-close svg { width: 18px; height: 18px; }
     .app-confirm-close:hover { background: var(--surface-hover); }
     .app-confirm-close svg { width: 19px; height: 19px; }
     .app-confirm-body { padding: 18px; }
@@ -335,15 +386,15 @@
     @keyframes pulse { from { opacity: .45; } to { opacity: 1; } }
     @media (max-width: 920px) {
       .write-layout { grid-template-columns: 150px minmax(300px, 1fr); }
-      .preview-card { grid-column: 2; }
+      .preview-card { grid-column: 2; border: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
       .glyph-sidebar { grid-row: 1 / span 2; }
-      .export-layout { grid-template-columns: 1fr; }
+      .export-layout { grid-template-columns: minmax(0, 1fr); }
+      .export-card { padding: 16px 0 0; border: 0; border-top: 1px solid var(--line); }
     }
     @media (max-width: 720px) {
       html { scroll-behavior: auto; }
-      .page-intro { align-items: stretch; flex-direction: column; gap: 10px; }
+      .workflow-row { display: block; }
       .local-badge { display: none; }
-      body[data-active-step="write"] .page-intro, body[data-active-step="export"] .page-intro { display: none; }
       #writePanel:not([hidden]) { display: flex; flex-direction: column; }
       #writePanel > .panel-head { order: 0; }
       #writePanel > .write-layout { display: contents; }
@@ -374,30 +425,33 @@
       .preview-card { margin-top: 12px; }
       .mobile-preview-body { padding: 8px 0 3px; }
       .mobile-preview-body > h3 { display: none; }
-      .field-grid { grid-template-columns: 1fr; }
+      .field-grid { grid-template-columns: minmax(0, 1fr); }
       .write-layout { grid-template-columns: 1fr; }
       .glyph-sidebar { display: none; }
       .preview-card { grid-column: auto; }
       .mobile-glyph-list-button { display: inline-flex; }
-      .build-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       footer { display: none; }
-      :root { --header-height: 58px; }
+      :root {
+        --header-height: 58px;
+        --mobile-actions-clearance: 0px;
+        scroll-padding: calc(var(--header-height) + 8px) 0
+          calc(var(--mobile-bar-height) + env(safe-area-inset-bottom) + var(--mobile-actions-clearance) + 8px);
+      }
+      :root:has(body[data-active-step="setup"]) { --mobile-actions-clearance: 69px; }
+      :root:has(body[data-active-step="write"]) { --mobile-actions-clearance: 66px; }
       body { padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom)); }
-      .header-inner { padding-block: 8px; }
+      .header-inner { padding: 6px 10px; gap: 6px; }
+      .brand { gap: 7px; }
       .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
       .brand-name { font-size: 15px; }
-      .brand-meta, .version-badge { display: none; }
-      .header-actions { gap: 11px; }
+      .brand-meta { display: none; }
+      .header-actions { gap: 0; }
       .main { padding-top: 17px; padding-bottom: 22px; }
-      .page-intro { padding-bottom: 14px; }
-      .page-intro p { font-size: 12px; }
-      #setupPanel .panel-head { margin-bottom: 14px; }
-      #setupPanel .panel-head .panel-actions { display: flex; align-items: center; gap: 8px; }
-      #setupPanel .panel-actions .button { min-height: 38px; font-size: 11px; }
-      #setupPanel .panel-actions #loadProjectButtonTop { min-width: 0; flex: 1 1 auto; }
-      #setupPanel .panel-actions #newProjectButton { flex: 0 0 auto; padding-inline: 7px; border-color: transparent; background: transparent; color: var(--muted); }
+      .workflow-row { display: none; }
+      .setup-panel-head { align-items: flex-start; margin-bottom: 14px; }
+      .setup-project-actions { justify-content: flex-start; }
       .stepper { display: none; }
       .shell { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
       .app-panel { padding: 0; }
@@ -405,13 +459,15 @@
       .panel-actions { width: 100%; }
       .panel-actions .button { flex: 1 1 auto; }
       .field-card { padding: 0; border: 0; border-radius: 0; background: transparent; }
-      .field-card + .field-card { padding-top: 16px; border-top: 1px solid var(--line); }
+      .field-grid > .field-card:last-child { padding-top: 0; }
       .field-grid > .field-card:last-child { order: -1; }
       .field-card h3 { margin-bottom: 10px; }
-      .set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .check-card { min-height: 54px; padding: 9px 10px; }
+      .set-grid { gap: 0 12px; }
+      .check-card { min-height: 48px; padding: 6px 1px; }
+      .set-specimen { display: none; }
+      .settings-heading { padding: 0; border: 0; }
       .check-copy .check-name { font-size: 12px; }
-      .selection-summary { position: sticky; bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom)); z-index: 25; gap: 9px; padding: 11px 12px; margin-top: 18px; background: var(--surface); box-shadow: 0 -3px 16px rgba(25,28,24,.06); }
+      .selection-summary { position: sticky; bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom)); z-index: 25; gap: 9px; padding: 11px 12px; margin-top: 18px; background: var(--surface); border-bottom: 1px solid var(--line); }
       .selection-summary .selection-note { display: none; }
       .selection-summary .button { min-height: 46px; font-size: 14px; }
       #writePanel > .panel-head { gap: 8px; margin-bottom: 12px; }
@@ -419,8 +475,8 @@
       #writePanel .write-panel-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
       #writePanel .write-panel-actions .button { width: 100%; min-width: 0; min-height: 36px; padding-inline: 5px; font-size: 11px; }
       #writePanel .write-panel-actions #backToSetupButton { display: none; }
-      .selection-summary { align-items: stretch; flex-direction: column; }
-      .selection-summary .button { width: 100%; }
+      .selection-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+      .selection-summary .button { font-size: 13px; }
       .write-head-copy { width: 100%; min-width: 0; flex: 0 1 auto; }
       .write-progress-track { width: 100%; }
       .write-panel-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -456,7 +512,7 @@
       body[data-active-step="write"] .app-toast {
         bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom) + 84px);
       }
-      .preview-card { padding: 10px 14px; }
+      .preview-card { padding: 4px 0; background: transparent; }
       .preview-size-status { min-width: 42px; padding-inline: 5px; }
       .preview-glyph { min-height: 120px; font-size: 72px; }
       .review-font { min-height: 130px; padding: 14px; font-size: 27px; }
@@ -465,7 +521,7 @@
       .metric strong { font-size: 16px; }
       footer { padding-bottom: 12px; }
       #exportPanel .export-layout { gap: 12px; }
-      #exportPanel .review-card, #exportPanel .export-card { padding: 14px; }
+      #exportPanel .review-card { padding: 0; }
       .app-toast { left: 12px; right: 12px; bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom) + 12px); max-width: none; transform: translateY(12px); }
       .app-toast.show { transform: translateY(0); }
       .mobile-bottom-bar { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: var(--mobile-bar-height); padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(16px); }
@@ -482,6 +538,7 @@
     }
     @media (max-width: 520px) and (max-height: 520px) {
       /* Keep the canvas reachable on short, landscape phone screens. */
+      :root:has(body[data-active-step="setup"]) { --mobile-actions-clearance: 0px; }
       .selection-summary { position: static; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -502,13 +559,13 @@
 </svg>
         </div>
         <div class="brand-copy">
-          <p class="brand-name"><span id="brandName">Handwriting Font Maker</span><span class="version-badge" id="versionBadge">v1.1.0</span></p>
+          <h1 class="brand-name" id="brandName">Handwriting Font Maker</h1>
           <p class="brand-meta" data-i18n="brandMeta">Create TTF fonts from handwriting</p>
         </div>
       </div>
       <div class="header-actions">
         <button class="language-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-        <button class="icon-button header-icon-button" id="helpButton" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項">
+        <button class="icon-button header-icon-button" id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog" type="button" data-i18n-title="helpTitle" data-i18n-aria-label="helpTitle" title="使い方と注意事項" aria-label="使い方と注意事項">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg>
         </button>
       </div>
@@ -516,42 +573,39 @@
   </header>
 
   <main class="main">
-    <section class="page-intro" aria-labelledby="heroTitle">
-      <div>
-        <h1 id="heroTitle" data-i18n="introTitle">書いた文字をそのままフォントへ</h1>
-        <p data-i18n="lead">画面に文字を手書きして、フォントを作れます。できたフォントはTTFファイルとして保存できます。</p>
-      </div>
+    <div class="workflow-row">
+      <nav class="stepper" data-i18n-aria-label="workflow" aria-label="作業手順">
+        <button class="step-tab" id="stepTabSetup" type="button" data-step="setup" aria-current="step"><span class="step-number">1</span><span data-i18n="stepSetup">文字を選ぶ</span></button>
+        <button class="step-tab" id="stepTabWrite" type="button" data-step="write" disabled><span class="step-number">2</span><span data-i18n="stepWrite">文字を書く</span></button>
+        <button class="step-tab" id="stepTabExport" type="button" data-step="export" disabled><span class="step-number">3</span><span data-i18n="stepExport">確認・保存</span></button>
+      </nav>
       <div class="local-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z"/><path d="m9 12 2 2 4-5"/></svg>
         <span data-i18n="localBadge">完全ローカル処理</span>
       </div>
-    </section>
-
-    <nav class="stepper" aria-label="Workflow">
-      <button class="step-tab" id="stepTabSetup" type="button" data-step="setup" aria-current="step"><span class="step-number">1</span><span data-i18n="stepSetup">文字を選ぶ</span></button>
-      <button class="step-tab" id="stepTabWrite" type="button" data-step="write" disabled><span class="step-number">2</span><span data-i18n="stepWrite">文字を書く</span></button>
-      <button class="step-tab" id="stepTabExport" type="button" data-step="export" disabled><span class="step-number">3</span><span data-i18n="stepExport">確認・保存</span></button>
-    </nav>
+    </div>
 
     <!-- APP:BEGIN Handwriting Font Maker application. -->
     <section class="shell app-panel" id="setupPanel" data-panel="setup" aria-labelledby="setupTitle">
-      <div class="panel-head">
+      <div class="panel-head setup-panel-head">
         <div>
           <h2 id="setupTitle" data-i18n="setupTitle">作る文字を選ぶ</h2>
-          <p data-i18n="setupLead">必要な文字だけ選べます。空白は自動でフォントに含まれます。</p>
         </div>
-        <div class="panel-actions">
-          <button class="button" id="loadProjectButtonTop" type="button">
+        <div class="project-toolbar setup-project-actions">
+          <button class="button project-action" id="loadProjectButtonTop" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 20h14"/></svg>
             <span data-i18n="loadProject">作業データを読み込む</span>
           </button>
-          <button class="button danger" id="newProjectButton" type="button" data-i18n="newProject">新しい作業</button>
+          <button class="button project-action secondary" id="newProjectButton" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="newProject">新しい作業</span>
+          </button>
         </div>
       </div>
 
       <div class="field-grid">
         <div class="field-card">
-          <h3 data-i18n="fontSettings">フォント設定</h3>
+          <h3 class="settings-heading" data-i18n="fontSettings">フォント設定</h3>
           <label class="field" for="fontNameInput">
             <span class="field-label" data-i18n="fontName">フォント名</span>
             <input class="text-input" id="fontNameInput" type="text" maxlength="60" autocomplete="off" spellcheck="false" value="My Handwriting">
@@ -569,21 +623,21 @@
         </div>
 
         <div class="field-card">
-          <h3 data-i18n="characterSets">文字セット</h3>
+          <h3 class="settings-heading" data-i18n="characterSets">文字セット</h3>
           <div class="set-grid">
-            <label class="check-card"><input id="setHiragana" type="checkbox" checked><span class="check-copy"><span class="check-name" data-i18n="hiragana">ひらがな</span><span class="check-count">46</span></span></label>
-            <label class="check-card"><input id="setKatakana" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="katakana">カタカナ</span><span class="check-count">46</span></span></label>
-            <label class="check-card"><input id="setUpper" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="uppercase">英大文字</span><span class="check-count">26</span></span></label>
-            <label class="check-card"><input id="setLower" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="lowercase">英小文字</span><span class="check-count">26</span></span></label>
-            <label class="check-card"><input id="setDigits" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="digits">数字</span><span class="check-count">10</span></span></label>
-            <label class="check-card"><input id="setSymbols" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="symbols">よく使う記号</span><span class="check-count">18</span></span></label>
+            <label class="check-card"><input id="setHiragana" type="checkbox" checked><span class="check-copy"><span class="check-name" data-i18n="hiragana">ひらがな</span><span class="check-count">46</span></span><span class="set-specimen" aria-hidden="true">あ</span></label>
+            <label class="check-card"><input id="setKatakana" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="katakana">カタカナ</span><span class="check-count">46</span></span><span class="set-specimen" aria-hidden="true">カ</span></label>
+            <label class="check-card"><input id="setUpper" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="uppercase">英大文字</span><span class="check-count">26</span></span><span class="set-specimen" aria-hidden="true">AB</span></label>
+            <label class="check-card"><input id="setLower" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="lowercase">英小文字</span><span class="check-count">26</span></span><span class="set-specimen" aria-hidden="true">ab</span></label>
+            <label class="check-card"><input id="setDigits" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="digits">数字</span><span class="check-count">10</span></span><span class="set-specimen" aria-hidden="true">12</span></label>
+            <label class="check-card"><input id="setSymbols" type="checkbox"><span class="check-copy"><span class="check-name" data-i18n="symbols">よく使う記号</span><span class="check-count">21</span></span><span class="set-specimen" aria-hidden="true">!?</span></label>
           </div>
         </div>
       </div>
 
       <div class="selection-summary">
         <div>
-          <div class="selection-count"><strong id="selectedCount">46</strong> <span data-i18n="charactersToWrite">文字を書きます</span></div>
+          <div class="selection-count" role="status"><strong id="selectedCount">46</strong> <span id="selectedUnit">文字</span></div>
           <div class="selection-note" id="selectionNote" data-i18n="selectionNote">あとから文字セットへ戻って変更できます。</div>
         </div>
         <button class="button primary" id="startWritingButton" type="button">
@@ -626,7 +680,7 @@
       </div>
       </details>
       <div class="write-layout">
-        <aside class="glyph-sidebar" aria-label="Characters">
+        <aside class="glyph-sidebar" data-i18n-aria-label="characters" aria-label="文字">
           <div class="side-head"><strong data-i18n="characters">文字</strong><span id="sidebarProgress">0 / 0</span></div>
           <div class="glyph-filters" id="glyphFilters" role="group" data-i18n-aria-label="filterCharacters" aria-label="文字の絞り込み">
             <button class="glyph-filter" type="button" data-glyph-filter="all" aria-pressed="true"><span data-i18n="filterAll">すべて</span><span class="glyph-filter-count" data-filter-count="all">0</span></button>
@@ -681,7 +735,7 @@
           <h3 data-i18n="fontPreview">フォント化結果</h3>
           <p class="preview-help" data-i18n="fontPreviewHelp">Canvasの見た目ではなく、生成したTTFを読み直して表示します。</p>
           <div class="preview-glyph" id="previewGlyph">あ</div>
-          <div class="preview-sizes" aria-label="Font size checks">
+          <div class="preview-sizes" role="group" data-i18n-aria-label="sizeChecks" aria-label="サイズ別の字形確認">
             <div class="preview-line"><span>12px</span><span class="preview-text" style="font-size:12px" id="preview12">あいう</span><span class="preview-size-status" id="previewStatus12" data-size="12">—</span></div>
             <div class="preview-line"><span>16px</span><span class="preview-text" style="font-size:16px" id="preview16">あいう</span><span class="preview-size-status" id="previewStatus16" data-size="16">—</span></div>
             <div class="preview-line"><span>24px</span><span class="preview-text" style="font-size:24px" id="preview24">あいう</span><span class="preview-size-status" id="previewStatus24" data-size="24">—</span></div>
@@ -710,10 +764,30 @@
       </div>
       <div class="export-layout">
         <div class="review-card">
-          <h3 data-i18n="tryFont">文章で確認</h3>
-          <p data-i18n="tryFontHelp">収録していない文字は端末の通常フォントで表示されます。</p>
-          <textarea class="review-text" id="reviewText" data-i18n-placeholder="reviewPlaceholder" placeholder="今日はいい天気です。"></textarea>
+          <h3 id="tryFontTitle" data-i18n="tryFont">文章で確認</h3>
+          <p id="tryFontHelp" data-i18n="tryFontHelp">未収録の文字も、端末の通常フォントで見えることがあります。</p>
+          <textarea class="review-text" id="reviewText" aria-labelledby="tryFontTitle" aria-describedby="tryFontHelp" data-i18n-placeholder="reviewPlaceholder" placeholder="今日はいい天気です。"></textarea>
           <div class="review-font" id="reviewFont"></div>
+          <div class="review-coverage" id="trialCoverage">
+            <p class="review-coverage-status" id="trialCoverageStatus" role="status" aria-atomic="true"></p>
+            <div class="trial-coverage-groups" id="trialCoverageDetails" hidden>
+              <section class="trial-coverage-group" data-coverage-group="unwritten" aria-labelledby="trialUnwrittenTitle" hidden>
+                <h4 id="trialUnwrittenTitle" data-i18n="trialUnwritten">選択済み・未収録</h4>
+                <p data-i18n="trialUnwrittenHelp">文字を選ぶと、書く画面に移動します。</p>
+                <ul role="list" class="trial-character-list" id="trialUnwrittenList"></ul>
+              </section>
+              <section class="trial-coverage-group" data-coverage-group="unselected" aria-labelledby="trialUnselectedTitle" hidden>
+                <h4 id="trialUnselectedTitle" data-i18n="trialUnselected">文字セットに未選択</h4>
+                <p data-i18n="trialUnselectedHelp">収録するには「文字を選ぶ」で追加し、その文字を書いてください。</p>
+                <ul role="list" class="trial-character-list" id="trialUnselectedList"></ul>
+              </section>
+              <section class="trial-coverage-group" data-coverage-group="unsupported" aria-labelledby="trialUnsupportedTitle" hidden>
+                <h4 id="trialUnsupportedTitle" data-i18n="trialUnsupported">対象外</h4>
+                <p data-i18n="trialUnsupportedHelp">一部の空白や絵文字など、このアプリでは収録できない文字です。</p>
+                <ul role="list" class="trial-character-list" id="trialUnsupportedList"></ul>
+              </section>
+            </div>
+          </div>
           <div class="completion-grid">
             <div class="metric"><strong id="completedMetric">0</strong><span data-i18n="completed">入力済み</span></div>
             <div class="metric"><strong id="remainingMetric">0</strong><span data-i18n="remaining">未入力</span></div>
@@ -749,12 +823,12 @@
           <div class="project-data-section">
             <h4 data-i18n="projectData">作業データ</h4>
             <p data-i18n="projectDataHelp">書いた線や設定をJSONとして保存できます。別の端末でも読み込んで続けられます。</p>
-            <div class="project-actions">
-              <button class="button" id="saveProjectFileButton" type="button">
+            <div class="project-toolbar export-project-actions">
+              <button class="button project-action" id="saveProjectFileButton" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
                 <span data-i18n="saveProjectFile">作業データを保存</span>
               </button>
-              <button class="button" id="loadProjectButtonExport" type="button">
+              <button class="button project-action secondary" id="loadProjectButtonExport" type="button">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 20h14"/></svg>
                 <span data-i18n="loadProject">作業データを読み込む</span>
               </button>
@@ -767,9 +841,9 @@
 
   </main>
 
-  <footer><span id="footerName">Handwriting Font Maker</span> · MIT License · <span data-i18n="footer">ブラウザ内でフォントを生成します</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-handwriting-font-maker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
-  <nav class="mobile-bottom-bar" aria-label="Workflow">
+  <nav class="mobile-bottom-bar" data-i18n-aria-label="workflow" aria-label="作業手順">
     <button class="mobile-tab active" id="mobileTabSetup" type="button" data-step="setup">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><span data-i18n="mobileSetup">文字</span>
     </button>
@@ -827,10 +901,11 @@
       <!-- APP:HELP:BEGIN Handwriting Font Maker help. -->
       <h3 data-i18n="helpBasicsTitle">基本操作</h3>
       <ol>
-        <li data-i18n="helpStep1">作りたい文字セットを選ぶか、「使いたい文字だけ追加」に文章を入力します。</li>
+        <li data-i18n="helpStep1">文字セットを選ぶか、使いたい文字を入力します。重複はまとめられ、空白は自動で追加されます。</li>
         <li data-i18n="helpStep2">文字を書く画面で、薄いお手本文字をなぞるようにマウス・指・ペンで書けます。お手本はON/OFFでき、戻す・やり直す・消去も使えます。</li>
         <li data-i18n="helpStep3">「確認・保存」で実際に生成したフォントの表示を確認し、TTFを保存します。</li>
       </ol>
+      <p data-i18n="helpTrialCoverage">「文章で確認」に試し打ちすると、生成したTTFに収録されていない文字を確認できます。選択済みの文字から書く画面へ移動できます。</p>
       <p data-i18n="helpRetry">フォント生成に失敗した場合は「フォント表示を再試行」を押せます。書いた線は保持され、再試行中も編集用データを保存できます。</p>
       <p data-i18n="helpResume">書く画面の「編集用データを保存」で、TTF生成中やエラー時も作業をバックアップできます。文字一覧を「未入力」「要確認」で絞り込めます。</p>
       <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
@@ -840,21 +915,47 @@
       <h3 data-i18n="helpNotesTitle">注意事項</h3>
       <ul>
         <li data-i18n="helpNoteFormats">TrueType（TTF）出力、サイズ別の字形確認、作業データの保存・読み込みに対応しています。WOFF2、細かな字間調整、複数字形には対応していません。</li>
-        <li data-i18n="helpNoteStorage">作業は端末内へ自動保存します。作業データをJSONで明示保存・読み込みできるため、バックアップや別端末への移動にも使えます。</li>
-        <li data-i18n="helpNoteUnicode">BMP内の文字を対象にしています。絵文字など一部の文字は対象外です。</li>
+        <li data-i18n="helpNoteStorage">このブラウザのデータを消すと、自動保存した手書きも失われます。残したい作業は編集用データ（.handfont.json）として保存してください。</li>
+        <li data-i18n="helpNoteUnicode">保存できるのは最大180文字・8万点です。絵文字など、Unicodeの基本多言語面（BMP）外の文字は使えません。</li>
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">配布HTMLには実行に必要なコードを内包し、実行時の外部通信を行いません。</p>
-      <!-- APP:HELP:END -->
-    <section class="build-section">
-      <details>
-        <summary data-i18n="buildInfo">ビルド情報</summary>
-        <div class="build-grid">
-          <div class="build-item"><span data-i18n="appVersion">アプリ版数</span><strong id="buildVersion">—</strong></div>
-          <div class="build-item"><span data-i18n="builtAt">生成日時</span><strong id="builtAt">—</strong></div>
-          <div class="build-item"><span data-i18n="dependencies">内包依存</span><strong id="dependencyCount">0</strong></div>
-        </div>
+      <details class="build-details">
+        <summary>
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="buildInfo">アプリ情報</span>
+          <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <dl class="about-list">
+          <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd class="build-time"><time id="builtAt">—</time></dd></div>
+        </dl>
+        <details class="license-details">
+          <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+          <pre class="license-text" id="appLicenseText">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+        </details>
       </details>
-    </section>
+      <!-- APP:HELP:END -->
     </div>
   </dialog>
 
@@ -862,8 +963,8 @@
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Handwriting Font Maker","nameJa":"手書きフォントメーカー","slug":"handwriting-font-maker","version":"1.1.0","description":"Create a TrueType font from handwriting directly in the browser.","descriptionJa":"ブラウザ上で書いた文字からTrueTypeフォントを作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-handwriting-font-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-11-14T14:41:00.3352510Z","app":{"name":"Handwriting Font Maker","slug":"handwriting-font-maker","version":"1.1.0"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Handwriting Font Maker","nameJa":"手書きフォントメーカー","slug":"handwriting-font-maker","version":"1.2.0","description":"Create a TrueType font from handwriting directly in the browser.","descriptionJa":"ブラウザ上で書いた文字からTrueTypeフォントを作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-handwriting-font-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-22T16:56:28.6803004Z","app":{"name":"Handwriting Font Maker","slug":"handwriting-font-maker","version":"1.2.0"},"dependencies":[]};
       // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
@@ -924,30 +1025,38 @@
 
       const translations = {
         ja: {
-          brandMeta: '手書きからTTFフォントを作成', introTitle: '書いた文字をそのままフォントへ', lead: '画面に文字を手書きして、フォントを作れます。できたフォントはTTFファイルとして保存できます。', localBadge: '完全ローカル処理',
+          brandMeta: '手書きからTTFフォントを作成', workflow: '作業手順', sizeChecks: 'サイズ別の字形確認', localBadge: '完全ローカル処理',
           mobileBackupSummary: 'バックアップ', mobilePreviewSummary: 'フォントの確認',
           helpTitle: '使い方と注意事項', close: '閉じる', stepSetup: '文字を選ぶ', stepWrite: '文字を書く', stepExport: '確認・保存', mobileSetup: '文字', mobileWrite: '書く', mobileExport: '保存',
-          setupTitle: '作る文字を選ぶ', setupLead: '必要な文字だけ選べます。空白は自動でフォントに含まれます。', projectData: '作業データ', projectDataHelp: '書いた線や設定をJSONとして保存できます。別の端末でも読み込んで続けられます。', saveProjectFile: '作業データを保存', loadProject: '作業データを読み込む', projectSaved: '作業データを保存しました。', projectLoaded: '作業データを読み込みました。', projectLoadFailed: '作業データを読み込めませんでした。ファイルが壊れているか、このアプリの形式ではない可能性があります。', projectLoadConfirmTitle: '作業データを読み込みますか？', projectLoadConfirmMessage: '現在の手書き内容と設定は、読み込む作業データで置き換わります。', projectLoadConfirm: '読み込む', newProject: '新しい作業', fontSettings: 'フォント設定', fontName: 'フォント名', fontNameHelp: 'フォント内部の名前にも使われます。', customText: '使いたい文字だけ追加', customPlaceholder: '例：ありがとう、またね！', customHelp: '重複する文字はまとめます。絵文字など、一部の文字は使えません。', characterSets: '文字セット', hiragana: 'ひらがな', katakana: 'カタカナ', uppercase: '英大文字', lowercase: '英小文字', digits: '数字', symbols: 'よく使う記号', charactersToWrite: '文字を書きます', selectionNote: 'あとから文字セットへ戻って変更できます。', startWriting: '文字を書き始める',
+          setupTitle: '作る文字を選ぶ', projectData: '作業データ', projectDataHelp: '書いた線や設定をJSONとして保存できます。別の端末でも読み込んで続けられます。', saveProjectFile: '作業データを保存', loadProject: '作業データを読み込む', projectSaved: '作業データを保存しました。', projectLoaded: '作業データを読み込みました。', projectLoadFailed: '作業データを読み込めませんでした。ファイルが壊れているか、このアプリの形式ではない可能性があります。', projectLoadConfirmTitle: '作業データを読み込みますか？', projectLoadConfirmMessage: '現在の手書き内容と設定は、読み込む作業データで置き換わります。', projectLoadConfirm: '読み込む', newProject: '新しい作業', fontSettings: 'フォント設定', fontName: 'フォント名', fontNameHelp: 'フォント内部の名前にも使われます。', customText: '使いたい文字だけ追加', customPlaceholder: '例：ありがとう、またね！', customHelp: '重複する文字はまとめます。絵文字など、一部の文字は使えません。', characterSets: '文字セット', hiragana: 'ひらがな', katakana: 'カタカナ', uppercase: '英大文字', lowercase: '英小文字', digits: '数字', symbols: 'よく使う記号', charactersToWrite: '文字', selectionNote: 'あとから文字セットへ戻って変更できます。', startWriting: '文字を書き始める',
           projectFilename: 'バックアップのファイル名', retainedCharacterLimit: '保存済みの文字を含めて最大180文字です。不要な文字を選び直して線を消すか、作業をバックアップしてから新しい作業を始めてください。',
           saveEditableProject: '編集用データを保存', backupAnytime: 'TTF生成中やエラー時も、書く画面から編集用データを保存できます。', filterCharacters: '文字の絞り込み', filterAll: 'すべて', filterUnfinished: '未入力', filterReview: '要確認', filterNoneUnfinished: 'すべての文字が入力済みです。', filterNoneReview: '要確認の文字はありません。', filterChecking: 'フォント生成後に要確認の文字を表示します。', helpRetry: 'フォント生成に失敗した場合は「フォント表示を再試行」を押せます。書いた線は保持され、再試行中も編集用データを保存できます。', helpResume: '書く画面の「編集用データを保存」で、TTF生成中やエラー時も作業をバックアップできます。文字一覧を「未入力」「要確認」で絞り込めます。絞り込みでは現在の文字や前へ・次への順序は変わりません。',
           writeTitle: '文字を書く', progressLabel: '入力進捗', nextIncomplete: '次の未入力', nextWarning: '要確認へ', reviewAndSave: '確認・保存', guideCharacter: 'お手本', autosave: '自動保存', editCharacters: '文字を選び直す', characters: '文字', characterList: '文字一覧', canvasLabel: '手書き入力欄', canvasHint: 'ここに文字を書いてください', undo: '戻す', redo: 'やり直す', clear: '消去', penWidth: '線の太さ', previous: '前へ', next: '次へ', fontPreview: 'フォント化結果', fontPreviewHelp: '生成したTTFを12 / 16 / 24 / 48pxで読み直し、各サイズの見え方を確認します。', fontStatusEmpty: '文字を書くと実フォントの確認ができます。', fontStatusGenerating: 'フォントを生成しています…', fontStatusReady: '生成したTTFで表示しています。', fontStatusError: 'フォントを生成できませんでした。フォント表示を再試行するか、編集用データを保存してください。', retryFontPreview: 'フォント表示を再試行', qualityUnavailable: '字形を確認できません', qualityUnavailableDetail: 'フォントを生成できなかったため、各サイズの確認は未実施です。書いた線は保持されています。', sizeNotChecked: '未確認', needsReview: '要確認', sizeOk: 'OK', sizeAdvisory: '参考', sizeWarning: '要確認', sizeChecking: '確認中', qualitySizesWarning: sizes => `${sizes}で要確認です。`, reviewWarnings: '確認する', qualityChecking: '字形を確認しています…', qualityCheckingDetail: '生成したフォントを12 / 16 / 24 / 48pxで確認しています。', qualityOk: '確認したサイズで大きな問題は見つかりませんでした', qualityAdvisory: '12pxは参考確認です', qualityWarning: '小さいサイズで形が変わる可能性があります', qualityDetailOk: '16 / 24pxを48pxの実フォント表示と比較しました。12pxは参考表示です。', qualityDetailAdvisory: '12pxだけ細部が変わる可能性があります。小さい文字では一般的に起こるため、要確認には数えません。', qualityDetailGap: '16pxで別の線同士の間隔がかなり狭くなっています。実フォント表示を確認してください。', qualityDetailTopology: '48pxでは分かれている部分や内側の空間が、小さいサイズでは結合・消失しています。', qualityDetailBoth: '小さいサイズで形の結合・消失があり、線同士の間隔も狭くなっています。', qualitySummaryOk: '要確認の文字はありません', qualitySummaryOkDetail: '16 / 24pxを中心に実フォントの形を確認しました。12pxは参考表示です。', qualitySummaryEmpty: '字形チェックはまだありません', qualitySummaryEmptyDetail: '文字を書くと自動で確認します。', qualitySummaryWarning: count => `${count}文字を確認してください`,
-          exportTitle: '確認して保存', exportLead: '生成したフォントで文章を確認してから保存できます。', backToWriting: '文字を書く画面へ', tryFont: '文章で確認', tryFontHelp: '収録していない文字は端末の通常フォントで表示されます。', reviewPlaceholder: '今日はいい天気です。', completed: '入力済み', remaining: '未入力', fontSize: 'TTFサイズ', saveFont: 'フォントを保存', saveFontHelp: 'TrueType (.ttf) に対応しています。', outputFilename: 'ファイル名', outputFilenameHint: '拡張子 .ttf は自動で付きます。', downloadTtf: 'TTFを保存', fontFamily: 'フォント名', glyphCount: '収録文字', format: '形式', processing: '処理', fullyLocal: '完全ローカル',
-          buildInfo: 'ビルド情報', appVersion: 'アプリ版数', builtAt: '生成日時', dependencies: '内包依存', footer: 'ブラウザ内でフォントを生成します',
-          helpBasicsTitle: '基本操作', helpStep1: '作りたい文字セットを選ぶか、「使いたい文字だけ追加」に文章を入力します。', helpStep2: '文字を書く画面で、薄いお手本文字をなぞるようにマウス・指・ペンで書けます。お手本はON/OFFでき、戻す・やり直す・消去も使えます。', helpStep3: '「確認・保存」で実際に生成したフォントの表示を確認し、TTFを保存します。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '手書きの座標と生成処理はブラウザ内だけで扱います。このアプリから文字やフォントを外部サーバーへ送信しません。', helpQualityTitle: () => `v${APP_CONFIG.version}の変換方式`, helpQualityBody: '書いた線を画像化して輪郭抽出せず、ペン座標から直接TrueType輪郭を作ります。生成したTTFを12 / 16 / 24 / 48pxで表示し、48pxと比べて16 / 24pxで形が実際に結合・消失した場合を中心に要確認とします。12pxは参考表示です。警告しても字形そのものは自動変更しません。', helpNotesTitle: '注意事項', helpNoteFormats: 'TrueType（TTF）出力、サイズ別の字形確認、作業データの保存・読み込みに対応しています。WOFF2、細かな字間調整、複数字形には対応していません。', helpNoteStorage: '作業は端末内へ自動保存します。作業データをJSONで明示保存・読み込みできるため、バックアップや別端末への移動にも使えます。', helpNoteUnicode: 'BMP内の文字を対象にしています。絵文字など一部の文字は対象外です。', helpOffline: '配布HTMLには実行に必要なコードを内包し、実行時の外部通信を行いません。',
-          unsupported: count => `${count}文字は対象外です（絵文字などBMP外の文字）。`, limitReached: `最大${MAX_CHARS}文字までです。先頭から${MAX_CHARS}文字を使います。`, noCharacters: '1文字以上選んでください。', clearedGlyph: 'この文字を消去しました。', undoAction: '元に戻す', restored: '元に戻しました。', projectReset: '作業を初期化しました。', newProjectTitle: '新しい作業を始めますか？', newProjectMessage: '現在の手書きデータと設定を端末内の自動保存から削除します。', cancel: 'キャンセル', reset: '初期化する', downloaded: 'TTFを保存しました。', autosaveFailed: '端末内への自動保存ができませんでした。「編集用データを保存」でバックアップしてください。', restoredProject: '前回の作業を復元しました。', restoreFailed: '保存されていた作業を読み込めなかったため、新しい状態で開始しました。', pointLimit: '点の数が上限に達しました。不要な文字を選んで線を消してください。文字を選択から外すだけでは保存済みの点は減りません。'
+          exportTitle: '確認して保存', exportLead: '生成したフォントで文章を確認してから保存できます。', backToWriting: '文字を書く画面へ', tryFont: '文章で確認', tryFontHelp: '未収録の文字も、端末の通常フォントで見えることがあります。', reviewPlaceholder: '今日はいい天気です。', completed: '入力済み', remaining: '未入力', fontSize: 'TTFサイズ', saveFont: 'フォントを保存', saveFontHelp: 'TrueType (.ttf) に対応しています。', outputFilename: 'ファイル名', outputFilenameHint: '拡張子 .ttf は自動で付きます。', downloadTtf: 'TTFを保存', fontFamily: 'フォント名', glyphCount: '収録文字', format: '形式', processing: '処理', fullyLocal: '完全ローカル',
+          trialBlank: '文字を入力すると、TTFへの収録状況が分かります。', trialPending: 'フォント生成後に収録状況を確認します。', trialUnavailable: 'フォントを生成できなかったため、収録状況は確認できません。', trialNoFont: '文字を書いてフォントを生成すると収録状況を確認できます。',
+          trialComplete: '入力した文字はすべて収録されています。', trialMissing: count => `未収録の文字：${formatNumber(count)}種類`, trialMore: count => `ほか${formatNumber(count)}種類`,
+          trialUnwritten: '選択済み・未収録', trialUnwrittenHelp: '文字を選ぶと、書く画面に移動します。', trialUnselected: '文字セットに未選択', trialUnselectedHelp: '収録するには「文字を選ぶ」で追加し、その文字を書いてください。', trialUnsupported: '対象外', trialUnsupportedHelp: '一部の空白や絵文字など、このアプリでは収録できない文字です。',
+          trialEdit: (sample, code) => `${sample}（${code}）を書く`, helpTrialCoverage: '「文章で確認」に試し打ちすると、生成したTTFに未収録の文字が分かります。選択済みの文字はその場から書く画面へ移動でき、未選択の文字を収録するには「文字を選ぶ」で追加して書いてください。',
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
+          helpBasicsTitle: '基本操作', helpStep1: '文字セットを選ぶか、使いたい文字を入力します。重複はまとめられ、空白は自動で追加されます。', helpStep2: '文字を書く画面で、薄いお手本文字をなぞるようにマウス・指・ペンで書けます。お手本はON/OFFでき、戻す・やり直す・消去も使えます。', helpStep3: '「確認・保存」で実際に生成したフォントの表示を確認し、TTFを保存します。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '手書きの座標と生成処理はブラウザ内だけで扱います。このアプリから文字やフォントを外部サーバーへ送信しません。', helpQualityTitle: '手書きからフォントへの変換', helpQualityBody: '書いた線を画像化して輪郭抽出せず、ペン座標から直接TrueType輪郭を作ります。生成したTTFを12 / 16 / 24 / 48pxで表示し、48pxと比べて16 / 24pxで形が実際に結合・消失した場合を中心に要確認とします。12pxは参考表示です。警告しても字形そのものは自動変更しません。', helpNotesTitle: '注意事項', helpNoteFormats: 'TrueType（TTF）出力、サイズ別の字形確認、作業データの保存・読み込みに対応しています。WOFF2、細かな字間調整、複数字形には対応していません。', helpNoteStorage: 'このブラウザのデータを消すと、自動保存した手書きも失われます。残したい作業は編集用データ（.handfont.json）として保存してください。', helpNoteUnicode: '保存できるのは最大180文字・8万点です。絵文字など、Unicodeの基本多言語面（BMP）外の文字は使えません。', helpOffline: '配布HTMLには実行に必要なコードを内包し、実行時の外部通信を行いません。',
+          unsupported: count => `${count}文字は対象外です（一部の絵文字や制御文字など）。`, limitReached: `最大${MAX_CHARS}文字までです。先頭から${MAX_CHARS}文字を使います。`, noCharacters: '1文字以上選んでください。', clearedGlyph: 'この文字を消去しました。', undoAction: '元に戻す', restored: '元に戻しました。', projectReset: '作業を初期化しました。', newProjectTitle: '新しい作業を始めますか？', newProjectMessage: '現在の手書きデータと設定を端末内の自動保存から削除します。', cancel: 'キャンセル', reset: '初期化する', downloaded: 'TTFを保存しました。', autosaveFailed: '端末内への自動保存ができませんでした。「編集用データを保存」でバックアップしてください。', restoredProject: '前回の作業を復元しました。', restoreFailed: '保存されていた作業を読み込めなかったため、新しい状態で開始しました。', pointLimit: '点の数が上限に達しました。不要な文字を選んで線を消してください。文字を選択から外すだけでは保存済みの点は減りません。'
         },
         en: {
-          brandMeta: 'Create TTF fonts from handwriting', introTitle: 'Turn your handwriting into a font', lead: 'Draw letters or characters on the screen to create a font. Save it as a TTF file.', localBadge: 'Fully local processing',
+          brandMeta: 'Create TTF fonts from handwriting', workflow: 'Workflow', sizeChecks: 'Font size checks', localBadge: 'Fully local processing',
           mobileBackupSummary: 'Project backup', mobilePreviewSummary: 'Font check',
           helpTitle: 'How to use & notes', close: 'Close', stepSetup: 'Choose characters', stepWrite: 'Write characters', stepExport: 'Review & save', mobileSetup: 'Chars', mobileWrite: 'Write', mobileExport: 'Save',
-          setupTitle: 'Choose characters', setupLead: 'Select only the characters you need. Space is added automatically.', projectData: 'Project data', projectDataHelp: 'Save handwriting strokes and settings as JSON, then load them on another device to continue.', saveProjectFile: 'Save project data', loadProject: 'Load project data', projectSaved: 'Saved the project data.', projectLoaded: 'Loaded the project data.', projectLoadFailed: 'The project data could not be loaded. The file may be damaged or not created by this app.', projectLoadConfirmTitle: 'Load project data?', projectLoadConfirmMessage: 'Your current handwriting and settings will be replaced by the loaded project data.', projectLoadConfirm: 'Load', newProject: 'New project', fontSettings: 'Font settings', fontName: 'Font name', fontNameHelp: 'This is also used inside the generated font.', customText: 'Add only the characters you need', customPlaceholder: 'Example: Happy birthday!', customHelp: 'Repeated characters are grouped together. Some characters, including certain emoji, are not supported.', characterSets: 'Character sets', hiragana: 'Hiragana', katakana: 'Katakana', uppercase: 'Uppercase A-Z', lowercase: 'Lowercase a-z', digits: 'Digits', symbols: 'Common symbols', charactersToWrite: 'characters to write', selectionNote: 'You can return here and change the selection later.', startWriting: 'Start writing',
+          setupTitle: 'Choose characters', projectData: 'Project data', projectDataHelp: 'Save handwriting strokes and settings as JSON, then load them on another device to continue.', saveProjectFile: 'Save project data', loadProject: 'Load project data', projectSaved: 'Saved the project data.', projectLoaded: 'Loaded the project data.', projectLoadFailed: 'The project data could not be loaded. The file may be damaged or not created by this app.', projectLoadConfirmTitle: 'Load project data?', projectLoadConfirmMessage: 'Your current handwriting and settings will be replaced by the loaded project data.', projectLoadConfirm: 'Load', newProject: 'New project', fontSettings: 'Font settings', fontName: 'Font name', fontNameHelp: 'This is also used inside the generated font.', customText: 'Add only the characters you need', customPlaceholder: 'Example: Happy birthday!', customHelp: 'Repeated characters are grouped together. Some characters, including certain emoji, are not supported.', characterSets: 'Character sets', hiragana: 'Hiragana', katakana: 'Katakana', uppercase: 'Uppercase A-Z', lowercase: 'Lowercase a-z', digits: 'Digits', symbols: 'Common symbols', charactersToWrite: count => count === 1 ? 'character' : 'characters', selectionNote: 'You can return here and change the selection later.', startWriting: 'Start writing',
           projectFilename: 'Backup filename', retainedCharacterLimit: 'The 180-character limit includes saved drawings. Reselect and clear drawings you no longer need, or back up this project before starting a new one.',
           saveEditableProject: 'Save editable project', backupAnytime: 'You can save an editable backup from the writing screen while the TTF is generating or unavailable.', filterCharacters: 'Filter characters', filterAll: 'All', filterUnfinished: 'Unfinished', filterReview: 'Review', filterNoneUnfinished: 'All characters are written.', filterNoneReview: 'No characters need review.', filterChecking: 'Review characters appear after font generation.', helpRetry: 'If font generation fails, use Retry font preview. Your strokes are preserved, and you can save an editable project while retrying.', helpResume: 'Use Save editable project on the writing screen to back up your strokes even while the TTF is generating or unavailable. Filter the character list by Unfinished or Review. Filtering keeps the current character and Previous/Next order unchanged.',
           writeTitle: 'Write characters', progressLabel: 'Writing progress', nextIncomplete: 'Next unfinished', nextWarning: 'Next review', reviewAndSave: 'Review & save', guideCharacter: 'Guide', autosave: 'Autosaved locally', editCharacters: 'Edit character selection', characters: 'Characters', characterList: 'Character list', canvasLabel: 'Handwriting input', canvasHint: 'Write the character here', undo: 'Undo', redo: 'Redo', clear: 'Clear', penWidth: 'Pen width', previous: 'Previous', next: 'Next', fontPreview: 'Generated font', fontPreviewHelp: 'The generated TTF is reloaded at 12 / 16 / 24 / 48px so each size can be checked.', fontStatusEmpty: 'Write a character to preview the actual font.', fontStatusGenerating: 'Generating the font…', fontStatusReady: 'Previewing the generated TTF.', fontStatusError: 'The font could not be generated. Retry the preview or save an editable backup.', retryFontPreview: 'Retry font preview', qualityUnavailable: 'Glyph check unavailable', qualityUnavailableDetail: 'The font could not be generated, so the sizes have not been checked. Your strokes are preserved.', sizeNotChecked: 'Not checked', needsReview: 'Review', sizeOk: 'OK', sizeAdvisory: 'Reference', sizeWarning: 'Review', sizeChecking: 'Checking', qualitySizesWarning: sizes => `Review at ${sizes}.`, reviewWarnings: 'Review', qualityChecking: 'Checking the glyph…', qualityCheckingDetail: 'The generated font is being checked at 12 / 16 / 24 / 48px.', qualityOk: 'No major issue was found at the checked sizes', qualityAdvisory: '12px is a reference check', qualityWarning: 'The glyph shape may change at small sizes', qualityDetailOk: 'Compared the actual font at 16 / 24px against 48px. The 12px row is informational.', qualityDetailAdvisory: 'Only the 12px rendering loses some detail. This is common at very small text sizes, so it is not counted as a review warning.', qualityDetailGap: 'Separate strokes become unusually tight at 16px. Review the actual font preview.', qualityDetailTopology: 'Parts that are separate, or enclosed spaces visible at 48px, merge or disappear at a smaller size.', qualityDetailBoth: 'The smaller rendering changes shape and separate strokes also become unusually tight.', qualitySummaryOk: 'No glyphs need review', qualitySummaryOkDetail: 'Checked actual font shape mainly at 16 / 24px. The 12px row is informational.', qualitySummaryEmpty: 'No glyph checks yet', qualitySummaryEmptyDetail: 'Checks run automatically after you write a character.', qualitySummaryWarning: count => `${count} glyph(s) need review`,
-          exportTitle: 'Review and save', exportLead: 'Try a sentence using the generated font before saving it.', backToWriting: 'Back to writing', tryFont: 'Try a sentence', tryFontHelp: 'Characters not included in your font fall back to the system font.', reviewPlaceholder: 'Hello! Have a nice day.', completed: 'Completed', remaining: 'Remaining', fontSize: 'TTF size', saveFont: 'Save font', saveFontHelp: 'Exports TrueType (.ttf).', outputFilename: 'Filename', outputFilenameHint: 'The .ttf extension is added automatically.', downloadTtf: 'Save TTF', fontFamily: 'Font name', glyphCount: 'Glyphs', format: 'Format', processing: 'Processing', fullyLocal: 'Fully local',
-          buildInfo: 'Build information', appVersion: 'App version', builtAt: 'Built at', dependencies: 'Embedded dependencies', footer: 'Generates the font in your browser',
-          helpBasicsTitle: 'Basic steps', helpStep1: 'Choose a character set or type text under “Add only the characters you need.”', helpStep2: 'On the writing screen, draw with a mouse, finger, or pen while using the faint guide character if helpful. The guide can be turned on or off, and Undo, Redo, and Clear are available.', helpStep3: 'Open “Review & save,” check the actual generated font, then save the TTF.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Handwriting coordinates and font generation stay inside your browser. This app does not send your characters or generated font to an external server.', helpQualityTitle: () => `How v${APP_CONFIG.version} converts strokes`, helpQualityBody: 'Instead of rasterizing your writing and tracing an image, the app writes TrueType outlines directly from pen coordinates. Shows the generated TTF at 12 / 16 / 24 / 48px and mainly flags actual merging or disappearing details at 16 / 24px compared with 48px. The 12px row is informational. Warnings never modify the glyph automatically.', helpNotesTitle: 'Notes', helpNoteFormats: 'Supports TrueType (TTF) export, size-by-size glyph checks, and project save/load. WOFF2, detailed spacing controls, and alternate glyphs are not included.', helpNoteStorage: 'Work is autosaved on this device. You can also explicitly save and load project JSON for backup or moving work between devices.', helpNoteUnicode: 'Supports BMP characters. Some characters such as emoji are outside this range.', helpOffline: 'The release HTML contains the runtime code and does not make external network requests.',
-          unsupported: count => `${count} character(s) are outside the supported BMP range, such as some emoji.`, limitReached: `Supports up to ${MAX_CHARS} drawable characters. The first ${MAX_CHARS} are used.`, noCharacters: 'Choose at least one character.', clearedGlyph: 'Cleared this character.', undoAction: 'Undo', restored: 'Restored.', projectReset: 'Started a new project.', newProjectTitle: 'Start a new project?', newProjectMessage: 'This removes the current handwriting and settings from local autosave.', cancel: 'Cancel', reset: 'Reset', downloaded: 'Saved the TTF.', autosaveFailed: 'Local autosave is unavailable. Use Save editable project to back up your work.', restoredProject: 'Restored your previous work.', restoreFailed: 'Saved work could not be loaded, so a clean project was opened.', pointLimit: 'This project reached the point limit. Reselect and clear handwriting you no longer need. Deselecting characters keeps their saved points.'
+          exportTitle: 'Review and save', exportLead: 'Try a sentence using the generated font before saving it.', backToWriting: 'Back to writing', tryFont: 'Try a sentence', tryFontHelp: 'Missing characters may still appear in your system font.', reviewPlaceholder: 'Hello! Have a nice day.', completed: 'Completed', remaining: 'Remaining', fontSize: 'TTF size', saveFont: 'Save font', saveFontHelp: 'Exports TrueType (.ttf).', outputFilename: 'Filename', outputFilenameHint: 'The .ttf extension is added automatically.', downloadTtf: 'Save TTF', fontFamily: 'Font name', glyphCount: 'Characters in TTF', format: 'Format', processing: 'Processing', fullyLocal: 'Fully local',
+          trialBlank: 'Type a sample to check which characters your TTF includes.', trialPending: 'Character coverage will appear after the font is generated.', trialUnavailable: 'Character coverage is unavailable because the font could not be generated.', trialNoFont: 'Draw a character to generate a font and check its coverage.',
+          trialComplete: 'All characters in the sample are included.', trialMissing: count => `${formatNumber(count)} missing ${count === 1 ? 'character' : 'characters'}`, trialMore: count => `${formatNumber(count)} more`,
+          trialUnwritten: 'Selected, not yet included', trialUnwrittenHelp: 'Choose a character to open it in the writing view.', trialUnselected: 'Not selected', trialUnselectedHelp: 'Add these in Choose characters, then draw them.', trialUnsupported: 'Unsupported', trialUnsupportedHelp: 'These characters cannot be included, such as some spaces and emoji.',
+          trialEdit: (sample, code) => `Write ${sample} (${code})`, helpTrialCoverage: 'Type a sample under “Try a sentence” to see which characters the generated TTF does not include. Open selected characters in the writing view, or add other supported characters in Choose characters and then draw them.',
+          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text',
+          helpBasicsTitle: 'Basic steps', helpStep1: 'Select a character set or type the characters you need. Duplicates are removed and a space is added automatically.', helpStep2: 'On the writing screen, draw with a mouse, finger, or pen while using the faint guide character if helpful. The guide can be turned on or off, and Undo, Redo, and Clear are available.', helpStep3: 'Open “Review & save,” check the actual generated font, then save the TTF.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Handwriting coordinates and font generation stay inside your browser. This app does not send your characters or generated font to an external server.', helpQualityTitle: 'How strokes become a font', helpQualityBody: 'Instead of rasterizing your writing and tracing an image, the app writes TrueType outlines directly from pen coordinates. Shows the generated TTF at 12 / 16 / 24 / 48px and mainly flags actual merging or disappearing details at 16 / 24px compared with 48px. The 12px row is informational. Warnings never modify the glyph automatically.', helpNotesTitle: 'Notes', helpNoteFormats: 'Supports TrueType (TTF) export, size-by-size glyph checks, and project save/load. WOFF2, detailed spacing controls, and alternate glyphs are not included.', helpNoteStorage: 'Clearing this browser’s data also clears your autosaved handwriting. Save an editable .handfont.json backup to keep it or move it to another device.', helpNoteUnicode: 'A project holds up to 180 characters and 80,000 points. Characters outside the Unicode Basic Multilingual Plane, including many emoji, are not supported.', helpOffline: 'The release HTML contains the runtime code and does not make external network requests.',
+          unsupported: count => `${count} character(s) are not supported, such as some emoji and control characters.`, limitReached: `Supports up to ${MAX_CHARS} drawable characters. The first ${MAX_CHARS} are used.`, noCharacters: 'Choose at least one character.', clearedGlyph: 'Cleared this character.', undoAction: 'Undo', restored: 'Restored.', projectReset: 'Started a new project.', newProjectTitle: 'Start a new project?', newProjectMessage: 'This removes the current handwriting and settings from local autosave.', cancel: 'Cancel', reset: 'Reset', downloaded: 'Saved the TTF.', autosaveFailed: 'Local autosave is unavailable. Use Save editable project to back up your work.', restoredProject: 'Restored your previous work.', restoreFailed: 'Saved work could not be loaded, so a clean project was opened.', pointLimit: 'This project reached the point limit. Reselect and clear handwriting you no longer need. Deselecting characters keeps their saved points.'
         }
       };
 
@@ -964,6 +1073,7 @@
         glyphs: Object.create(null),
         quality: Object.create(null),
         previewBytes: null,
+        previewCodes: null,
         fontGeneration: 0,
         previewGeneration: null,
         fontStatusKey: 'fontStatusEmpty',
@@ -972,6 +1082,9 @@
         totalPoints: 0,
         saveWarned: false
       };
+      const TRIAL_GROUP_LIMIT = 12;
+      const TRIAL_GROUPS = ['unwritten', 'unselected', 'unsupported'];
+      let trialTextEdited = false;
       let previewFace = null;
       let generationTimer = 0;
       let fontWorkerTask = null;
@@ -1009,10 +1122,9 @@
         const chars = [];
         const unsupported = [];
         const seen = new Set();
-        for (const char of [...text]) {
+        for (const char of text) {
           if (/\s/u.test(char)) continue;
-          const cp = char.codePointAt(0);
-          if (cp > 0xffff || cp === 0xffff) { unsupported.push(char); continue; }
+          if (!isSupportedProjectChar(char)) { unsupported.push(char); continue; }
           if (!seen.has(char)) { seen.add(char); chars.push(char); }
         }
         return { chars, unsupported };
@@ -1049,6 +1161,7 @@
         };
         const selected = computeSelectedChars();
         $('#selectedCount').textContent = formatNumber(selected.chars.length);
+        $('#selectedUnit').textContent = t('charactersToWrite', selected.chars.length);
         const warning = $('#unsupportedWarning');
         const messages = [];
         if (selected.unsupported.length) messages.push(t('unsupported', selected.unsupported.length));
@@ -1127,7 +1240,6 @@
         $('#languageButton').title = languageLabel;
         document.title = state.language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         $('#brandName').textContent = state.language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
-        $('#footerName').textContent = state.language === 'ja' ? APP_CONFIG.nameJa : APP_CONFIG.name;
         updateSelectionSummary();
         updateWritingUi();
         updateExportUi();
@@ -1192,7 +1304,11 @@
         document.body.dataset.activeStep = step;
         document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== step; });
         $$('.step-tab').forEach(button => button.setAttribute('aria-current', button.dataset.step === step ? 'step' : 'false'));
-        $$('.mobile-tab').forEach(button => button.classList.toggle('active', button.dataset.step === step));
+        $$('.mobile-tab').forEach(button => {
+          const active = button.dataset.step === step;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-current', active ? 'step' : 'false');
+        });
         if (step === 'write') { requestAnimationFrame(() => { resizeCanvas(); renderCanvas(); }); }
         if (step === 'export') updateExportUi();
         if (mobileLayout.matches && previousStep !== step) requestAnimationFrame(() => {
@@ -2223,7 +2339,7 @@
         writeU32At(font, headRecord.offset + 8, 0);
         const adjustment = (0xb1b0afba - checksum(font)) >>> 0;
         writeU32At(font, headRecord.offset + 8, adjustment);
-        return { bytes: font, glyphCount: glyphs.length };
+        return { bytes: font, glyphCount: glyphs.length, codes: mappings.map(mapping => mapping.code) };
       }
 
       function fontWorkerSource() {
@@ -2305,7 +2421,7 @@
         clearTimeout(generationTimer); generationTimer = 0;
         fontWorkerTask?.cancel();
         state.fontGeneration += 1;
-        state.previewBytes = null; state.previewGeneration = null; state.quality = Object.create(null);
+        state.previewBytes = null; state.previewCodes = null; state.previewGeneration = null; state.quality = Object.create(null);
         if (previewFace) { try { document.fonts.delete(previewFace); } catch { /* ignore */ } previewFace = null; }
         $('#downloadButton').disabled = true; $('#stepTabExport').disabled = true; $('#mobileTabExport').disabled = true;
         setFontStatus(completedCount() ? 'generating' : '', completedCount() ? 'fontStatusGenerating' : 'fontStatusEmpty');
@@ -2339,7 +2455,7 @@
           document.fonts.add(face); previewFace = face;
           if (!await analyzeAllGlyphQuality(entries, geometry, generation)) return;
           if (generation !== state.fontGeneration || activeStroke) return;
-          state.previewBytes = result.bytes; state.previewGeneration = generation;
+          state.previewBytes = result.bytes; state.previewCodes = new Set(result.codes); state.previewGeneration = generation;
           $('#downloadButton').disabled = false; $('#stepTabExport').disabled = false; $('#mobileTabExport').disabled = false;
           setFontStatus('ready', 'fontStatusReady');
           updateWritingUi(); updateExportUi();
@@ -2359,6 +2475,109 @@
         if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} KB`;
         return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
       }
+      function inspectTrialText(text, codes, selectedChars) {
+        const active = new Set(selectedChars);
+        const seen = new Set();
+        const groups = Object.fromEntries(TRIAL_GROUPS.map(name => [name, { count: 0, items: [] }]));
+        let checked = 0;
+        for (const char of text) {
+          // Line breaks and tabs are layout, not drawable glyphs. Ordinary space
+          // is intentionally evaluated: the generator maps U+0020 automatically.
+          if (char === '\n' || char === '\r' || char === '\t') continue;
+          const code = char.codePointAt(0);
+          if (seen.has(code)) continue;
+          seen.add(code);
+          checked += 1;
+          if (codes.has(code)) continue;
+          const group = groups[active.has(char) ? 'unwritten' : isSupportedProjectChar(char) ? 'unselected' : 'unsupported'];
+          group.count += 1;
+          if (group.items.length < TRIAL_GROUP_LIMIT) group.items.push(char);
+        }
+        return { groups, checked };
+      }
+      function trialLabel(char) {
+        if (/[\p{Cc}\p{Cf}\p{Cs}\p{Z}\uFFFF]/u.test(char)) return codeLabel(char);
+        return /\p{M}/u.test(char) ? '◌' + char : char;
+      }
+      function renderTrialCoverage() {
+        const review = $('#reviewText');
+        const showingExport = state.step === 'export';
+        if (showingExport) $('#reviewFont').textContent = review.value;
+        const panel = $('#trialCoverage');
+        const status = $('#trialCoverageStatus');
+        const details = $('#trialCoverageDetails');
+        function show(stateName, message) {
+          panel.dataset.state = stateName;
+          if (status.textContent !== message) status.textContent = message;
+          if (!details.hidden && stateName !== 'missing') {
+            for (const list of details.querySelectorAll('ul')) list.replaceChildren();
+          }
+          details.hidden = stateName !== 'missing';
+        }
+        if (!review.value || (showingExport && /^[\t\r\n]*$/u.test(review.value))) {
+          show('empty', t('trialBlank'));
+          return;
+        }
+        if (!hasCurrentFont() || !state.previewCodes) {
+          const mode = state.fontStatusMode;
+          show(mode || 'unavailable', t(mode === 'generating' ? 'trialPending' : mode === 'error' ? 'trialUnavailable' : 'trialNoFont'));
+          return;
+        }
+        // Writing can rebuild the font many times. Scan long pasted text only
+        // while Export is visible; entering that step refreshes against the last font.
+        if (!showingExport) {
+          show('idle', '');
+          return;
+        }
+        const result = inspectTrialText(review.value, state.previewCodes, state.chars);
+        const missing = TRIAL_GROUPS.reduce((total, name) => total + result.groups[name].count, 0);
+        if (!missing) {
+          show(result.checked ? 'complete' : 'empty', result.checked ? t('trialComplete') : t('trialBlank'));
+          return;
+        }
+        show('missing', t('trialMissing', missing));
+        for (const name of TRIAL_GROUPS) {
+          const group = result.groups[name];
+          const section = $(`[data-coverage-group="${name}"]`);
+          const list = section.querySelector('ul');
+          list.replaceChildren();
+          section.hidden = group.count === 0;
+          for (const char of group.items) {
+            const item = document.createElement('li');
+            const label = document.createElement('bdi');
+            const code = char.codePointAt(0);
+            const sample = trialLabel(char);
+            label.textContent = sample;
+            label.title = codeLabel(char);
+            if (name === 'unwritten') {
+              const action = document.createElement('button');
+              action.type = 'button';
+              action.className = 'trial-character-button';
+              action.dataset.trialEditCode = String(code);
+              action.setAttribute('aria-label', t('trialEdit', sample, codeLabel(char)));
+              action.append(label);
+              action.addEventListener('click', () => {
+                if (!hasCurrentFont() || state.step !== 'export') return;
+                const index = state.chars.indexOf(char);
+                if (index < 0 || state.previewCodes?.has(code)) return;
+                setStep('write');
+                selectCharacter(index);
+                $('#drawCanvas').focus({ preventScroll: mobileLayout.matches });
+              });
+              item.append(action);
+            } else {
+              item.append(label);
+            }
+            list.append(item);
+          }
+          if (group.count > group.items.length) {
+            const more = document.createElement('li');
+            more.className = 'trial-character-overflow';
+            more.textContent = t('trialMore', group.count - group.items.length);
+            list.append(more);
+          }
+        }
+      }
       function updateExportUi() {
         const doneChars = state.chars.filter(char => getGlyph(char, false).strokes?.length);
         const done = doneChars.length;
@@ -2376,10 +2595,13 @@
         if (checking) { $('#qualitySummaryTitle').textContent = t(state.fontStatusMode === 'error' ? 'fontStatusError' : 'qualityChecking'); $('#qualitySummaryText').textContent = t('backupAnytime'); }
         $('#reviewWarningsButton').hidden = warningChars.length === 0;
         $('#exportFontName').textContent = state.fontName || 'My Handwriting';
-        $('#exportGlyphCount').textContent = formatNumber(done + (done ? 2 : 0));
+        $('#exportGlyphCount').textContent = hasCurrentFont() ? formatNumber(state.previewCodes.size)
+          : state.fontStatusMode === 'generating' ? '—' : formatNumber(0);
         const review = $('#reviewText');
-        if (!review.value) review.value = state.language === 'ja' ? (doneChars.slice(0, 18).join('') || 'あいうえお') : (doneChars.slice(0, 18).join('') || 'ABC 123');
-        $('#reviewFont').textContent = review.value;
+        if (state.step === 'export' && !trialTextEdited && state.previewCodes && hasCurrentFont()) {
+          review.value = String.fromCodePoint(...[...state.previewCodes].filter(code => code !== 0x20).slice(0, 18));
+        }
+        renderTrialCoverage();
       }
       function sanitizeFilenameBase(source, maxLength = 120) {
         let base = String(source).trim().replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').replace(/\.(?:ttf|handfont\.json|json)$/i, '').replace(/\.+$/g, '').trim();
@@ -2526,6 +2748,8 @@
         projectGeneration += 1;
         clearTimeout(autosaveTimer); autosaveTimer = 0;
         invalidateClearUndo(); glyphRevisions.clear(); state.glyphFilter = 'all';
+        trialTextEdited = false;
+        $('#reviewText').value = '';
         invalidateFontOutput();
       }
 
@@ -2546,11 +2770,103 @@
         setFontStatus('', 'fontStatusEmpty'); setStep('setup'); AppToast.show({ message: t('projectReset') });
       }
 
+      function keepMobileFocusVisible(event) {
+        const target = event.target;
+        if (window.innerWidth > 520 || !target.closest('.app-panel') || !target.matches(':focus-visible')) return;
+        // WebKit does not consistently use scroll-padding for native Tab focus.
+        // Wait for the browser's own focus scrolling before correcting occlusion.
+        requestAnimationFrame(() => {
+          if (document.activeElement !== target || target.closest('[hidden]') || document.querySelector('dialog[open]')) return;
+          const dock = state.step === 'write' ? $('#writePanel .nav-row') : $('.mobile-bottom-bar');
+          if (dock.contains(target)) return;
+
+          const top = $('.app-header').getBoundingClientRect().bottom + 6;
+          let bottom = dock.getBoundingClientRect().top - 6;
+          if (state.step === 'setup') {
+            const actions = $('.selection-summary');
+            if (getComputedStyle(actions).position === 'sticky') {
+              if (actions.contains(target)) return;
+              bottom = Math.min(bottom, actions.getBoundingClientRect().top - 6);
+            }
+          }
+          if (bottom <= top) return;
+
+          const rect = target.getBoundingClientRect();
+          const delta = rect.height > bottom - top
+            ? (rect.top + rect.bottom - top - bottom) / 2
+            : rect.bottom > bottom ? rect.bottom - bottom : rect.top < top ? rect.top - top : 0;
+          if (Math.abs(delta) >= 1) window.scrollTo(0, Math.max(0, window.scrollY + delta));
+        });
+      }
+
       function bindEvents() {
+        document.addEventListener('focusin', keepMobileFocusVisible);
         $('#languageButton').addEventListener('click', () => { state.language = state.language === 'ja' ? 'en' : 'ja'; try { localStorage.setItem(`${STORAGE_KEY}:language`, state.language); } catch { /* ignore */ } applyLanguage(); });
-        $('#helpButton').addEventListener('click', () => { finishActiveStroke(); $('#helpDialog').showModal(); });
-        $('#closeHelpButton').addEventListener('click', () => $('#helpDialog').close());
-        $('#helpDialog').addEventListener('click', event => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close(); });
+        const helpDialog = $('#helpDialog');
+        let helpBackdropPress = null;
+        const closeHelp = () => {
+          helpBackdropPress = null;
+          helpDialog.close();
+          $('#helpButton').focus({ preventScroll: true });
+        };
+        $('#helpButton').addEventListener('click', () => {
+          finishActiveStroke();
+          helpBackdropPress = null;
+          helpDialog.showModal();
+          $('#closeHelpButton').focus({ preventScroll: true });
+        });
+        $('#closeHelpButton').addEventListener('click', closeHelp);
+        helpDialog.addEventListener('cancel', event => { event.preventDefault(); closeHelp(); });
+
+        // Clicks on ::backdrop are retargeted to the dialog itself. A click on its
+        // own padding, a drag across the edge, or keyboard activation is not dismissal.
+        function isHelpBackdrop(event) {
+          if (event.target !== helpDialog) return false;
+          const bounds = helpDialog.getBoundingClientRect();
+          return event.clientX < bounds.left || event.clientX >= bounds.right ||
+            event.clientY < bounds.top || event.clientY >= bounds.bottom;
+        }
+        const helpBackdropTapSlop = 10;
+        function movedFromHelpBackdropPress(event, press) {
+          return Math.hypot(event.clientX - press.x, event.clientY - press.y) > helpBackdropTapSlop;
+        }
+        helpDialog.addEventListener('pointerdown', event => {
+          helpBackdropPress = event.isTrusted && event.isPrimary && event.button === 0 && isHelpBackdrop(event)
+            ? { id: event.pointerId, x: event.clientX, y: event.clientY, confirmed: true, released: false }
+            : null;
+        });
+        helpDialog.addEventListener('pointermove', event => {
+          const press = helpBackdropPress;
+          if (press && !press.released && press.id === event.pointerId &&
+              (!isHelpBackdrop(event) || movedFromHelpBackdropPress(event, press))) helpBackdropPress = null;
+          // Some WebKit mouse sequences report the next press as a pointermove
+          // with a changed button. Require its accompanying native mousedown too.
+          if (!press && event.isTrusted && event.isPrimary && event.pointerType === 'mouse' &&
+              event.button === 0 && event.buttons === 1 && isHelpBackdrop(event)) {
+            helpBackdropPress = { id: event.pointerId, x: event.clientX, y: event.clientY, confirmed: false, released: false };
+          }
+        });
+        helpDialog.addEventListener('mousedown', event => {
+          const press = helpBackdropPress;
+          if (!press || press.confirmed) return;
+          if (event.isTrusted && event.button === 0 && event.buttons === 1 && isHelpBackdrop(event) &&
+              event.clientX === press.x && event.clientY === press.y) press.confirmed = true;
+          else helpBackdropPress = null;
+        });
+        helpDialog.addEventListener('pointerup', event => {
+          const press = helpBackdropPress;
+          if (!press || event.pointerId !== press.id) return;
+          if (press.confirmed && event.isTrusted && event.button === 0 && isHelpBackdrop(event) && !movedFromHelpBackdropPress(event, press)) {
+            press.released = true;
+          } else helpBackdropPress = null;
+        });
+        helpDialog.addEventListener('pointercancel', () => { helpBackdropPress = null; });
+        helpDialog.addEventListener('click', event => {
+          const press = helpBackdropPress;
+          helpBackdropPress = null;
+          if (helpDialog.open && press?.released && event.isTrusted && event.detail > 0 &&
+              isHelpBackdrop(event) && !movedFromHelpBackdropPress(event, press)) closeHelp();
+        });
         $('#openGlyphPickerButton').addEventListener('click', () => { finishActiveStroke(); $('#glyphPickerDialog').showModal(); });
         $('#closeGlyphPickerButton').addEventListener('click', () => $('#glyphPickerDialog').close());
         $('#glyphPickerDialog').addEventListener('click', event => { const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close(); });
@@ -2593,7 +2909,7 @@
         });
         window.addEventListener('pagehide', flushProject);
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushProject(); });
-        $('#reviewText').addEventListener('input', event => { $('#reviewFont').textContent = event.target.value; });
+        $('#reviewText').addEventListener('input', () => { trialTextEdited = true; renderTrialCoverage(); });
         $('#outputFilename').addEventListener('input', event => syncFilenameInputs(event.target.value));
         $('#projectFilenameWrite').addEventListener('input', event => syncFilenameInputs(event.target.value));
         $('#outputFilename').addEventListener('blur', normalizedFilenameBase);
@@ -2608,10 +2924,13 @@
       function flushProject() { finishActiveStroke(); saveProject(); }
 
       function initialize() {
-        $('#versionBadge').textContent = `v${APP_CONFIG.version}`;
-        $('#buildVersion').textContent = APP_CONFIG.version;
-        $('#builtAt').textContent = BUILD_MANIFEST.generatedAtUtc || '—';
-        $('#dependencyCount').textContent = String(BUILD_MANIFEST.dependencies?.length || 0);
+        $('#footerVersion').textContent = `v${APP_CONFIG.version}`;
+        $('#buildVersion').textContent = `v${APP_CONFIG.version}`;
+        const builtAt = new Date(BUILD_MANIFEST.generatedAtUtc || '');
+        if (Number.isFinite(builtAt.getTime())) {
+          $('#builtAt').dateTime = builtAt.toISOString();
+          $('#builtAt').textContent = builtAt.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+        }
         const restored = restoreProject();
         syncSetupInputs();
         $('#guideCharacterToggle').checked = state.guideCharacter;
