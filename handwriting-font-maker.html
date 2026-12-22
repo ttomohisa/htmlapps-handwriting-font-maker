@@ -335,6 +335,7 @@
     .app-confirm-title { margin: 0; font-size: 17px; }
     .app-confirm-close { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
     .dialog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: pointer; }
+    .dialog-close svg { width: 18px; height: 18px; }
     .app-confirm-close:hover { background: var(--surface-hover); }
     .app-confirm-close svg { width: 19px; height: 19px; }
     .app-confirm-body { padding: 18px; }
@@ -406,7 +407,14 @@
     }
     @media (max-width: 520px) {
       footer { display: none; }
-      :root { --header-height: 58px; }
+      :root {
+        --header-height: 58px;
+        --mobile-actions-clearance: 0px;
+        scroll-padding: calc(var(--header-height) + 8px) 0
+          calc(var(--mobile-bar-height) + env(safe-area-inset-bottom) + var(--mobile-actions-clearance) + 8px);
+      }
+      :root:has(body[data-active-step="setup"]) { --mobile-actions-clearance: 69px; }
+      :root:has(body[data-active-step="write"]) { --mobile-actions-clearance: 66px; }
       body { padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom)); }
       .header-inner { padding: 6px 10px; gap: 6px; }
       .brand { gap: 7px; }
@@ -507,6 +515,7 @@
     }
     @media (max-width: 520px) and (max-height: 520px) {
       /* Keep the canvas reachable on short, landscape phone screens. */
+      :root:has(body[data-active-step="setup"]) { --mobile-actions-clearance: 0px; }
       .selection-summary { position: static; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -908,7 +917,7 @@ SOFTWARE.</pre>
       'use strict';
 
       const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Handwriting Font Maker","nameJa":"手書きフォントメーカー","slug":"handwriting-font-maker","version":"1.1.1","description":"Create a TrueType font from handwriting directly in the browser.","descriptionJa":"ブラウザ上で書いた文字からTrueTypeフォントを作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-handwriting-font-maker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-22T16:34:16.0494642Z","app":{"name":"Handwriting Font Maker","slug":"handwriting-font-maker","version":"1.1.1"},"dependencies":[]};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-22T16:37:26.1059733Z","app":{"name":"Handwriting Font Maker","slug":"handwriting-font-maker","version":"1.1.1"},"dependencies":[]};
       // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();
@@ -2595,7 +2604,37 @@ SOFTWARE.</pre>
         setFontStatus('', 'fontStatusEmpty'); setStep('setup'); AppToast.show({ message: t('projectReset') });
       }
 
+      function keepMobileFocusVisible(event) {
+        const target = event.target;
+        if (window.innerWidth > 520 || !target.closest('.app-panel') || !target.matches(':focus-visible')) return;
+        // WebKit does not consistently use scroll-padding for native Tab focus.
+        // Wait for the browser's own focus scrolling before correcting occlusion.
+        requestAnimationFrame(() => {
+          if (document.activeElement !== target || target.closest('[hidden]') || document.querySelector('dialog[open]')) return;
+          const dock = state.step === 'write' ? $('#writePanel .nav-row') : $('.mobile-bottom-bar');
+          if (dock.contains(target)) return;
+
+          const top = $('.app-header').getBoundingClientRect().bottom + 6;
+          let bottom = dock.getBoundingClientRect().top - 6;
+          if (state.step === 'setup') {
+            const actions = $('.selection-summary');
+            if (getComputedStyle(actions).position === 'sticky') {
+              if (actions.contains(target)) return;
+              bottom = Math.min(bottom, actions.getBoundingClientRect().top - 6);
+            }
+          }
+          if (bottom <= top) return;
+
+          const rect = target.getBoundingClientRect();
+          const delta = rect.height > bottom - top
+            ? (rect.top + rect.bottom - top - bottom) / 2
+            : rect.bottom > bottom ? rect.bottom - bottom : rect.top < top ? rect.top - top : 0;
+          if (Math.abs(delta) >= 1) window.scrollTo(0, Math.max(0, window.scrollY + delta));
+        });
+      }
+
       function bindEvents() {
+        document.addEventListener('focusin', keepMobileFocusVisible);
         $('#languageButton').addEventListener('click', () => { state.language = state.language === 'ja' ? 'en' : 'ja'; try { localStorage.setItem(`${STORAGE_KEY}:language`, state.language); } catch { /* ignore */ } applyLanguage(); });
         const helpDialog = $('#helpDialog');
         let helpBackdropPress = null;

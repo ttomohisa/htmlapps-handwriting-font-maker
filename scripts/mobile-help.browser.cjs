@@ -132,6 +132,26 @@ async function smoke(page,results,file){
  console.log('PASS synthetic pointer strokes for four glyphs to edited-name TTF and native FontFace reload '+file);
 }
 
+async function checkVisibleKeyboardTargets(page, selectors, label) {
+  const remaining = new Set(selectors);
+  await page.locator('#helpButton').focus();
+  for (let i = 0; i < 55 && remaining.size; i++) {
+    await page.keyboard.press('Tab');
+    const selector = await page.evaluate(list => list.find(s => document.activeElement?.matches(s)), [...remaining]);
+    if (!selector) continue;
+    // A focusable control can still be hidden by the sticky header or either dock.
+    await page.waitForFunction(s => {
+      const el = document.querySelector(s);
+      const r = el.getBoundingClientRect();
+      const x = Math.round((r.left + r.right) / 2), y = Math.round((r.top + r.bottom) / 2);
+      const shown = document.elementFromPoint(x, y);
+      return r.width > 0 && r.height > 0 && shown && (shown === el || el.contains(shown));
+    }, selector, { timeout: 2500 }).catch(() => assert.fail(label + ': Tab focused an obscured ' + selector));
+    remaining.delete(selector);
+  }
+  assert.deepEqual([...remaining], [], label + ': keyboard reached every planned control');
+}
+
 async function main() {
   const results = path.resolve(__dirname, '..', 'test-results', 'mobile-help');
   fs.mkdirSync(results, { recursive: true });
@@ -240,12 +260,22 @@ async function main() {
             if(width===320) await page.touchscreen.tap(2,1);
             else await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
-            if(file!=='handwriting-font-maker.html' && language==='ja' && width===360) await smoke(page,results,file);
-            else if(file==='dist/index.html' && language==='ja' && [320,393].includes(width)){
+            if (width === 320 || width === 393) {
+              await checkVisibleKeyboardTargets(page, ['#fontNameInput', '#customTextInput'], label + ': Setup');
               await page.locator('#startWritingButton').click();
-              await checkWritingDock(page,label+': short viewport');
-              await checkEditToolbar(page,label+': short viewport');
+              await checkVisibleKeyboardTargets(page, [
+                '#guideCharacterToggle', '#openGlyphPickerButton', '#drawCanvas', '#penWidthInput',
+                '#mobilePreviewDetails > summary', '#mobileBackupDetails > summary'
+              ], label + ': Write');
+              if (file === 'dist/index.html' && language === 'ja') {
+                await page.locator('#mobileTabSetup').click();
+                await page.locator('#startWritingButton').click();
+                await checkWritingDock(page, label + ': short viewport');
+                await checkEditToolbar(page, label + ': short viewport');
+              }
+              console.log('PASS visible native keyboard focus through setup and writing ' + label);
             }
+            if (file !== 'handwriting-font-maker.html' && language === 'ja' && width === 360) await smoke(page, results, file);
             assert.deepEqual(errors, [], label + ': console errors');
             assert.deepEqual(requests, [], label + ': external runtime requests');
             console.log('PASS ' + label);

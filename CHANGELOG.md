@@ -6,6 +6,7 @@
 
 - Align the bilingual header, Help, and desktop footer with the Browser Kitty apps. Keep build information under the final About disclosure in Help.
 - Bring character selection and writing forward, while preserving the mobile tabs, canvas, local project backups, and TrueType export.
+- Keep focused controls above the mobile navigation when using a keyboard.
 - Expand browser checks for Help, narrow screens, and the offline workflow; refresh the screenshots and user guidance.
 
 ## 1.1.0 - 2026-11-07

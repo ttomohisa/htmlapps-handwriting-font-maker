@@ -5,6 +5,7 @@
 - Enter character selection directly. Retain the local-processing badge at the upper right of the desktop work area, the three-step navigation, and the smartphone drawing controls and file picker.
 - Show correct preset sizes (21 common symbols); visual specimens must not become input or accessible label text.
 - Use the same header title typography in Japanese and English without cutting off names at 320 CSS pixels. The header shows the target language and Help, not the version.
+- Keep keyboard-focused controls clear of the fixed header and workflow actions on phones, including 320 CSS px and short landscape screens.
 - Keep project schema v1, storage keys, TTF geometry and local/standalone behavior unchanged.
 
 ## v1.1.0 — Mobile handwriting workflow
