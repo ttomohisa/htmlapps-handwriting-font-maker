@@ -6,9 +6,7 @@
 
 [日本語版 README](README.ja.md)
 
-Handwriting Font Maker creates a TrueType font from characters you draw directly in the browser. It keeps pen coordinates as vector data instead of rasterizing the handwriting and tracing it back into outlines.
-
-The generated TTF is reloaded at 12 / 16 / 24 / 48px for direct inspection. Review warnings focus on actual shape changes at 16 / 24px compared with 48px, while 12px is treated as an informational reference. Handwriting and generated font data stay in the browser and are not uploaded.
+Draw the characters you need with a mouse, finger, or pen and save them as a TrueType font. Your strokes stay on this device. No account or upload is needed.
 
 ## Demo
 
@@ -18,31 +16,11 @@ The generated TTF is reloaded at 12 / 16 / 24 / 48px for direct inspection. Revi
 
 ## Features
 
-- Responsive pen input paints new ink without replaying earlier strokes. Font conversion and geometric checks use a local worker when available; writing data stays in your browser.
-
-
-- Size-by-size glyph check: compares actual rendered shape at 16 / 24px against 48px; 12px is displayed as an informational reference.
-- Guide character fitted by actual glyph bounds so Japanese, Latin, and digits appear at a consistent visual size.
-- Select hiragana, katakana, uppercase/lowercase Latin, digits, and common symbols
-- Extract only the unique characters needed from custom text
-- Draw one character at a time with mouse, touch, or pen
-- Stroke-level Undo / Redo, with safe Clear undo and the project point limit enforced on restoration
-- Adjustable pen width
-- Toggleable faint guide character, with the preference included in local autosave
-- Keep handwriting in normalized 1000×1000 vector coordinates
-- Generate TrueType outlines without rasterization, thresholding, or image contour tracing
-- Load the generated TTF through `FontFace` for a real-font preview
-- Retry a failed font preview without changing your strokes; unavailable size checks are clearly marked
-- Edit the font name and output filename before saving
-- Autosave the current project in browser storage
-- Save an editable `.handfont.json` backup directly from the writing screen with an editable filename, even while font generation is pending or has failed; load it later to continue
-- Keep existing drawings when you remove characters from the active selection; reselect those characters to continue editing them
-- Show completed count and percentage in a writing progress bar
-- Jump directly to unfinished or review glyphs when needed
-- Filter the character list by All / Unfinished / Review, with one shared selection across desktop and the mobile character drawer
-- Japanese / English UI with target-language EN / JA header controls and localized tooltips
-- Responsive desktop and smartphone layouts
-- Build readable and self-extracting single-HTML distributions
+- Choose Japanese kana, Latin letters, digits, symbols, or the unique characters in your own text.
+- Draw with an optional guide and adjustable pen width. Undo or redo a stroke, and undo Clear.
+- Find unfinished or flagged characters. The writing screen shows your progress and previews the actual TTF at 12, 16, 24 and 48 px.
+- Keep editing through local autosave or a portable `.handfont.json` backup. Removing a character from the selection keeps its drawing for later.
+- Name and download a TTF generated directly from your pen coordinates. No tracing, external fonts, or runtime downloads.
 
 ## Usage
 
@@ -60,7 +38,7 @@ If font generation fails, press **Retry font preview** beside the preview status
 
 TTF download is enabled only after at least one character has been drawn and the font for the current handwriting, pen width, and font name has successfully loaded. Editing invalidates the previous TTF immediately; an older asynchronous result cannot become downloadable after a later edit or project replacement.
 
-Help, confirmations, and the character list keep the background still while open. On short screens, scroll inside the dialog to reach its last items or buttons; the Close control stays at the top.
+Use **EN / JA** in the header to switch languages. Open **? → How to use & notes** for usage and limits. **About this app**, at the end, shows the version, MIT license and the actual UTC build time, even offline. Close Help with **×**, **Esc**, or by clicking or tapping outside it. The desktop footer links to the source; phones keep the bottom space for navigation.
 
 ## Preserving handwriting detail
 

@@ -16,20 +16,22 @@ Handwriting Font Maker is intended to run without runtime network access after t
 10. Open **Review & save / 確認・保存** and type a sentence containing the completed characters.
 11. Change the output filename, save the TTF, and confirm the filename is sanitized correctly.
 12. Open the saved TTF in a font viewer or parser and confirm the completed characters are present.
-13. Reload the page and confirm the project is restored from local browser storage when that browser permits storage for the current origin.
-14. Confirm the Network panel contains no runtime request to an external origin.
+13. Save an editable `.handfont.json` backup. Try importing malformed JSON, then a valid backup; cancel the replacement when prompted and verify the current work is unchanged. Confirm a valid import restores the strokes.
+14. Reload the page and confirm the project is restored from local browser storage when that browser permits storage for the current origin.
+15. Confirm the Network panel contains no runtime request to an external origin.
 
 ## Smartphone checks
 
-At a viewport around 360–390 CSS px wide:
+At 320 CSS px wide and again around 360–390 CSS px, check both Japanese and English:
 
 - no horizontal page scrolling
 - drawing canvas stays inside the viewport
 - the desktop character sidebar is hidden
 - the character-list button opens a scrollable dialog
 - the bottom workflow bar does not cover the active drawing controls
-- the Help dialog fits inside the viewport and can scroll to its final note
-- Japanese and English labels fit without clipping
+- Help fits inside the viewport, does not scroll the page behind it, and can scroll to **About this app / アプリ情報**. Open it and check the version, MIT license and actual UTC build timestamp against the build data.
+- a click or tap inside Help, or a drag across its edge, does not close it; the close button, Esc and a click or tap on the backdrop do. With a keyboard, check that focus returns to the Help button.
+- the full header title and controls fit without clipping
 
 ## Self-extracting variant
 
@@ -49,4 +51,4 @@ The release keeps:
 connect-src 'none'
 ```
 
-No runtime CDN, API, analytics, telemetry, or remote font is required by v1.0.0.
+No runtime CDN, API, analytics, telemetry, or remote font is required.

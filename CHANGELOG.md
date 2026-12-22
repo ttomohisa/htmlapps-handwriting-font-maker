@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.1.1 - 2026-12-23
+
+- Align the bilingual header, Help, and desktop footer with the Browser Kitty apps. Keep build information under the final About disclosure in Help.
+- Bring character selection and writing forward, while preserving the mobile tabs, canvas, local project backups, and TrueType export.
+- Expand browser checks for Help, narrow screens, and the offline workflow; refresh the screenshots and user guidance.
+
 ## 1.1.0 - 2026-11-07
 
 - Rework the smartphone font-making workflow with a compact character selection screen, more prominent writing canvas, and accessible project-backup and font-check sections.

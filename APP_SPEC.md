@@ -1,5 +1,12 @@
 # APP_SPEC.md
 
+## v1.1.1 — Browser Kitty workspace and Help
+
+- Enter character selection directly. Retain the local-processing badge at the upper right of the desktop work area, the three-step navigation, and the smartphone drawing controls and file picker.
+- Show correct preset sizes (21 common symbols); visual specimens must not become input or accessible label text.
+- Use the same header title typography in Japanese and English without cutting off names at 320 CSS pixels. The header shows the target language and Help, not the version.
+- Keep project schema v1, storage keys, TTF geometry and local/standalone behavior unchanged.
+
 ## v1.1.0 — Mobile handwriting workflow
 
 - Refine smartphone navigation so character choice, drawing, and TTF export remain distinct steps.
@@ -32,7 +39,7 @@
 ## 1. Product identity
 
 - **Name:** Handwriting Font Maker / 手書きフォントメーカー
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **One-sentence purpose:** Write selected characters in the browser and export them as a TrueType font without uploading handwriting data.
 - **Primary users:** People who want a small personal handwriting font for documents, labels, prototypes, or web experiments.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`, with the root `handwriting-font-maker.html` generated as an exact readable-download alias
@@ -256,4 +263,6 @@ Async font generations use a monotonically increasing generation id invalidated 
 ## Shared mobile footer and Help metadata
 
 - Hide only the informational page footer at the existing 520px mobile-workflow breakpoint; preserve functional actions and navigation.
-- Keep the existing metadata block, IDs and population intact as the final Help scroll-body item, available on desktop and mobile.
+- End the Help scroll body with the Browser Kitty “About this app” disclosure: version read from the app configuration, MIT License with its full text, and the actual UTC timestamp from the embedded build manifest (never the page-open time).
+- Clicking or tapping outside Help, pressing Escape or activating Close returns focus to Help. Clicking inside About or dragging across the dialog boundary must not dismiss it.
+- On desktop, the footer shows the version and license on the left and the public source link on the right. No additional app or build information is needed in the header.
