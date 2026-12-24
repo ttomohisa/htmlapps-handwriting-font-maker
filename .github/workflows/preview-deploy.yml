@@ -46,10 +46,11 @@ jobs:
       pull-requests: write
     concurrency:
       group: cloudflare-pr-preview-${{ needs.resolve.outputs.number }}
-      cancel-in-progress: false
+      queue: max
     outputs:
       preview_url: ${{ steps.publish.outputs.preview_url }}
       preview_name: ${{ steps.source.outputs.preview_name }}
+      html_sha256: ${{ steps.site.outputs.html_sha256 }}
     steps:
     - name: Checkout immutable trusted workflow revision
       uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -70,8 +71,12 @@ jobs:
         ALLOWED_BASE_BRANCHES: '["main"]'
         DOWNLOAD_SITE: 'true'
     - name: Validate and extract static files
+      id: site
       if: steps.source.outputs.ready == 'true'
-      run: python3 .github/scripts/preview-unpack.py
+      run: |
+        python3 .github/scripts/preview-unpack.py
+        digest=$(sha256sum "$RUNNER_TEMP/preview-site/index.html" | cut -d ' ' -f 1)
+        echo "html_sha256=$digest" >> "$GITHUB_OUTPUT"
     - name: Install trusted deployment tool outside artifact
       if: steps.source.outputs.ready == 'true'
       run: |
@@ -129,46 +134,40 @@ jobs:
     - resolve
     - deploy
     if: needs.deploy.outputs.preview_url != ''
-    runs-on: windows-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     permissions:
       contents: read
     steps:
-    - name: Checkout exact PR revision for unprivileged public tests
+    - name: Checkout trusted browser checks without any PR scripts
       uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       with:
-        ref: ${{ needs.resolve.outputs.sha }}
+        ref: ${{ github.workflow_sha }}
         persist-credentials: false
     - name: Set up Node.js
       uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
       with:
         node-version: 24
-    - name: Probe Preview
-      shell: pwsh
-      env:
-        PREVIEW_URL: ${{ needs.deploy.outputs.preview_url }}
+    - name: Install pinned Playwright and browsers outside the checkout
       run: |
-        $lastError = $null
-
-        for ($attempt = 1; $attempt -le 12; $attempt++) {
-          try {
-            $response = Invoke-WebRequest -Uri $env:PREVIEW_URL -MaximumRedirection 5 -TimeoutSec 30
-
-            if ($response.StatusCode -eq 200) {
-              Write-Host "Preview returned HTTP 200."
-              exit 0
-            }
-
-            $lastError = "HTTP $($response.StatusCode)"
-          } catch {
-            $lastError = $_.Exception.Message
-          }
-
-          Write-Host "Preview is not ready yet (attempt $attempt/12): $lastError"
-          Start-Sleep -Seconds 5
-        }
-
-        throw "Preview did not become ready: $lastError"
+        tools="$RUNNER_TEMP/preview-browser"
+        npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund --package-lock=false playwright@1.58.2
+        "$tools/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+    - name: Verify published HTML, controls and network activity in three browsers
+      env:
+        NODE_PATH: ${{ runner.temp }}/preview-browser/node_modules
+        PREVIEW_URL: ${{ needs.deploy.outputs.preview_url }}
+        PREVIEW_NAME: ${{ needs.deploy.outputs.preview_name }}
+        HTML_SHA256: ${{ needs.deploy.outputs.html_sha256 }}
+      run: node .github/scripts/preview-browser.cjs
+    - name: Save screenshots only for failed cases
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: preview-browser-failures
+        path: test-results/preview-browser/*.png
+        if-no-files-found: ignore
+        retention-days: 7
   report:
     needs:
     - resolve
@@ -185,14 +184,12 @@ jobs:
       with:
         script: |-
           const result = process.env.VERIFY_RESULT;
-          const mt = process.env.MT_RESULT;
-          const success = result === 'success' && (!mt || mt === 'success' || mt === 'skipped');
+          const success = result === 'success';
           await github.rest.checks.create({...context.repo, name: 'PR preview browser tests',
             head_sha: process.env.HEAD_SHA, status: 'completed', conclusion: success ? 'success' : 'failure',
             details_url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
             output: {title: success ? 'Public preview checks passed' : 'Public preview checks failed',
-              summary: `Browser/HTTP checks: ${result}; additional MT browser checks: ${mt || 'not configured'}.`}});
+              summary: `Published HTML and Playwright checks in Chromium, Firefox and WebKit (320, 390 and 1360 px): ${result}.`}});
       env:
         HEAD_SHA: ${{ needs.resolve.outputs.sha }}
         VERIFY_RESULT: ${{ needs.verify.result }}
-        MT_RESULT: ''
