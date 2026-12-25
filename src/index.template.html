@@ -595,6 +595,42 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+
+    /* Browser Kitty • application information, offline in this file */
+    [data-bk-footer],[data-bk-about]{--bk-rule:var(--line,#d8e0dc);--bk-accent:var(--accent,#096652);--bk-sub:var(--muted,#52635f)}
+    html[lang^="en"] [data-bk-ja],html:not([lang^="en"]) [data-bk-en]{display:none!important}
+    [data-bk-footer]{display:block;margin:24px auto 0;padding-top:0;color:var(--bk-sub);background:transparent;border:0;font-size:12px;font-weight:400;line-height:1.55;text-align:left}
+    [data-bk-footer] .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:auto;padding:8px 0 16px;border-top:1px solid var(--bk-rule)}
+    [data-bk-footer] .footer-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+    [data-bk-footer] a.footer-link{display:inline-flex;align-items:center;gap:8px;min-height:36px;color:inherit;font-weight:500;text-decoration:none}
+    [data-bk-footer] .footer-link svg{width:16px;height:16px}
+    [data-bk-footer] a:hover,[data-bk-about] a:hover{text-decoration:underline}
+    [data-bk-panel="help"] [data-bk-about]{display:block;min-width:0;max-width:100%;margin:24px 0 0;padding:0;border:0;border-block:1px solid var(--bk-rule);border-radius:0;background:transparent;overflow-wrap:anywhere;text-align:left;line-height:1.6;font-size:14px}
+    [data-bk-about] summary,[data-bk-about] button[data-bk-copy]{min-height:44px;padding:8px 0;box-sizing:border-box;color:var(--bk-accent);cursor:pointer;font-size:13px;font-weight:600;line-height:1.6}
+    [data-bk-about]>summary{display:flex;align-items:center;gap:8px;min-height:48px;font-size:14px;list-style:none}
+    [data-bk-about]>summary::-webkit-details-marker{display:none}
+    [data-bk-about]>summary .about-icon{flex:none;width:20px;height:20px}
+    [data-bk-about]>summary .about-chevron{flex:none;width:18px;height:18px;margin-left:auto}
+    [data-bk-about][open]>summary .about-chevron{transform:rotate(180deg)}
+    [data-bk-about] details{padding:0;margin:0;border:0;border-top:1px solid var(--bk-rule);border-radius:0;background:transparent}
+    [data-bk-about] .bk-rights details{margin-left:8px}
+    [data-bk-about] .about-list{margin:0;padding:0}
+    [data-bk-about] .about-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:8px 0;border:0;border-top:1px solid var(--bk-rule)}
+    [data-bk-about] .about-row dt{font-size:12px;color:var(--bk-sub);font-weight:400}
+    [data-bk-about] .about-row dd{min-width:0;margin:0 0 0 auto;text-align:right;font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+    [data-bk-about] .bk-credit,[data-bk-about] .bk-source{font-size:12px;line-height:1.65;color:var(--bk-sub);margin:8px 0;overflow-wrap:anywhere}
+    [data-bk-about] .bk-source a{display:block;color:var(--bk-accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+    [data-bk-about] pre,[data-bk-about] pre.license-text{display:block;max-width:100%;max-height:none;margin:0 0 16px;padding:0;overflow:visible;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.65;color:inherit;background:transparent;text-align:left}
+    [data-bk-about] .bk-actions{padding:0 0 8px}
+    [data-bk-about] button[data-bk-copy]{display:inline-flex;align-items:center;gap:8px;margin:0;background:none;box-shadow:none;border:0;text-align:left;width:auto}
+    [data-bk-about] [role=status]{display:block;color:var(--bk-sub);font-size:13px}
+    [data-bk-about] [data-bk-select]{box-sizing:border-box;width:100%;font-size:14px;line-height:1.5;resize:vertical;padding:8px}
+    [data-bk-about] [hidden],[data-bk-footer] [hidden]{display:none!important}
+    [data-bk-about] :focus-visible,[data-bk-footer] a:focus-visible{outline:2px solid var(--bk-accent);outline-offset:-2px}
+    @media(max-width:820px){[data-bk-footer]{display:none!important}}
+    [data-bk-panel="help"] .dialog-body,[data-bk-panel="help"] .help-body{flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+    [data-bk-panel="help"] [data-bk-about] pre{tab-size:2}
+    @media(max-width:820px){.local-badge,.local-processing-badge,.app-overview .privacy-chip,#localBadge,[data-i18n=localBadge]{display:none!important}}
   </style>
 </head>
 <body>
@@ -892,7 +928,7 @@
 
   </main>
 
-  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-handwriting-font-maker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
+  <footer data-bk-footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-handwriting-font-maker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
   <nav class="mobile-bottom-bar" data-i18n-aria-label="workflow" aria-label="作業手順">
     <button class="mobile-tab active" id="mobileTabSetup" type="button" data-step="setup">
@@ -970,7 +1006,7 @@
         <li data-i18n="helpNoteUnicode">保存できるのは最大180文字・8万点です。絵文字など、Unicodeの基本多言語面（BMP）外の文字は使えません。</li>
       </ul>
       <p class="dialog-note" data-i18n="helpOffline">配布HTMLには実行に必要なコードを内包し、実行時の外部通信を行いません。</p>
-      <details class="build-details">
+      <details data-bk-about class="build-details">
         <summary>
           <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
           <span data-i18n="buildInfo">アプリ情報</span>
@@ -978,10 +1014,10 @@
         </summary>
         <dl class="about-list">
           <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
-          <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+          <div class="about-row"><dt data-i18n="appLicense">本体ライセンス</dt><dd>MIT License</dd></div>
           <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd class="build-time"><time id="builtAt">—</time></dd></div>
         </dl>
-        <details class="license-details">
+        <details data-bk-license class="license-details">
           <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
           <pre class="license-text" id="appLicenseText">MIT License
 
@@ -1005,6 +1041,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
+        <div data-bk-info data-name="<!--BK:NAME-->" data-version="<!--BK:VERSION-->" data-built="<!--BK:TIME-->" data-revision="<!--BK:REV-->" data-variant="<!--BK:VARIANT-->">
+          <p class="bk-credit"><!--BK:CREDIT--></p>
+          <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><!--BK:SOURCELINK--></div>
+          <div class="bk-actions">
+            <button type="button" data-bk-copy>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+              <span data-bk-ja>バージョン情報をコピー</span><span data-bk-en>Copy version info</span>
+            </button>
+            <span role="status" aria-live="polite"></span>
+            <textarea data-bk-select hidden readonly rows="4" aria-label="Version info"></textarea>
+          </div>
+        </div>
       </details>
       <!-- APP:HELP:END -->
     </div>
@@ -1088,7 +1136,7 @@ SOFTWARE.</pre>
           trialComplete: '入力した文字はすべて収録されています。', trialMissing: count => `未収録の文字：${formatNumber(count)}種類`, trialMore: count => `ほか${formatNumber(count)}種類`,
           trialUnwritten: '選択済み・未収録', trialUnwrittenHelp: '文字を選ぶと、書く画面に移動します。', trialUnselected: '文字セットに未選択', trialUnselectedHelp: '収録するには「文字を選ぶ」で追加し、その文字を書いてください。', trialUnsupported: '対象外', trialUnsupportedHelp: '一部の空白や絵文字など、このアプリでは収録できない文字です。',
           trialEdit: (sample, code) => `${sample}（${code}）を書く`, helpTrialCoverage: '「文章で確認」に試し打ちすると、生成したTTFに未収録の文字が分かります。選択済みの文字はその場から書く画面へ移動でき、未選択の文字を収録するには「文字を選ぶ」で追加して書いてください。',
-          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: 'ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
+          buildInfo: 'アプリ情報', appVersion: 'バージョン', appLicense: '本体ライセンス', builtAt: '生成日時', licenseTextTitle: 'ライセンス全文',
           helpBasicsTitle: '基本操作', helpStep1: '文字セットを選ぶか、使いたい文字を入力します。重複はまとめられ、空白は自動で追加されます。', helpStep2: '文字を書く画面で、薄いお手本文字をなぞるようにマウス・指・ペンで書けます。お手本はON/OFFでき、戻す・やり直す・消去も使えます。', helpStep3: '「確認・保存」で実際に生成したフォントの表示を確認し、TTFを保存します。', helpPrivacyTitle: 'プライバシー', helpPrivacyBody: '手書きの座標と生成処理はブラウザ内だけで扱います。このアプリから文字やフォントを外部サーバーへ送信しません。', helpQualityTitle: '手書きからフォントへの変換', helpQualityBody: '書いた線を画像化して輪郭抽出せず、ペン座標から直接TrueType輪郭を作ります。生成したTTFを12 / 16 / 24 / 48pxで表示し、48pxと比べて16 / 24pxで形が実際に結合・消失した場合を中心に要確認とします。12pxは参考表示です。警告しても字形そのものは自動変更しません。', helpNotesTitle: '注意事項', helpNoteFormats: 'TrueType（TTF）出力、サイズ別の字形確認、作業データの保存・読み込みに対応しています。WOFF2、細かな字間調整、複数字形には対応していません。', helpNoteStorage: 'このブラウザのデータを消すと、自動保存した手書きも失われます。残したい作業は編集用データ（.handfont.json）として保存してください。', helpNoteUnicode: '保存できるのは最大180文字・8万点です。絵文字など、Unicodeの基本多言語面（BMP）外の文字は使えません。', helpOffline: '配布HTMLには実行に必要なコードを内包し、実行時の外部通信を行いません。',
           unsupported: count => `${count}文字は対象外です（一部の絵文字や制御文字など）。`, limitReached: `最大${MAX_CHARS}文字までです。先頭から${MAX_CHARS}文字を使います。`, noCharacters: '1文字以上選んでください。', clearedGlyph: 'この文字を消去しました。', undoAction: '元に戻す', restored: '元に戻しました。', projectReset: '作業を初期化しました。', newProjectTitle: '新しい作業を始めますか？', newProjectMessage: '現在の手書きデータと設定を端末内の自動保存から削除します。', cancel: 'キャンセル', reset: '初期化する', downloaded: 'TTFを保存しました。', autosaveFailed: '端末内への自動保存ができませんでした。「編集用データを保存」でバックアップしてください。', restoredProject: '前回の作業を復元しました。', restoreFailed: '保存されていた作業を読み込めなかったため、新しい状態で開始しました。', pointLimit: '点の数が上限に達しました。不要な文字を選んで線を消してください。文字を選択から外すだけでは保存済みの点は減りません。'
         },
@@ -1105,7 +1153,7 @@ SOFTWARE.</pre>
           trialComplete: 'All characters in the sample are included.', trialMissing: count => `${formatNumber(count)} missing ${count === 1 ? 'character' : 'characters'}`, trialMore: count => `${formatNumber(count)} more`,
           trialUnwritten: 'Selected, not yet included', trialUnwrittenHelp: 'Choose a character to open it in the writing view.', trialUnselected: 'Not selected', trialUnselectedHelp: 'Add these in Choose characters, then draw them.', trialUnsupported: 'Unsupported', trialUnsupportedHelp: 'These characters cannot be included, such as some spaces and emoji.',
           trialEdit: (sample, code) => `Write ${sample} (${code})`, helpTrialCoverage: 'Type a sample under “Try a sentence” to see which characters the generated TTF does not include. Open selected characters in the writing view, or add other supported characters in Choose characters and then draw them.',
-          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'License', builtAt: 'Built at', licenseTextTitle: 'Full license text',
+          buildInfo: 'About this app', appVersion: 'Version', appLicense: 'App license', builtAt: 'Built at', licenseTextTitle: 'Full license text',
           helpBasicsTitle: 'Basic steps', helpStep1: 'Select a character set or type the characters you need. Duplicates are removed and a space is added automatically.', helpStep2: 'On the writing screen, draw with a mouse, finger, or pen while using the faint guide character if helpful. The guide can be turned on or off, and Undo, Redo, and Clear are available.', helpStep3: 'Open “Review & save,” check the actual generated font, then save the TTF.', helpPrivacyTitle: 'Privacy', helpPrivacyBody: 'Handwriting coordinates and font generation stay inside your browser. This app does not send your characters or generated font to an external server.', helpQualityTitle: 'How strokes become a font', helpQualityBody: 'Instead of rasterizing your writing and tracing an image, the app writes TrueType outlines directly from pen coordinates. Shows the generated TTF at 12 / 16 / 24 / 48px and mainly flags actual merging or disappearing details at 16 / 24px compared with 48px. The 12px row is informational. Warnings never modify the glyph automatically.', helpNotesTitle: 'Notes', helpNoteFormats: 'Supports TrueType (TTF) export, size-by-size glyph checks, and project save/load. WOFF2, detailed spacing controls, and alternate glyphs are not included.', helpNoteStorage: 'Clearing this browser’s data also clears your autosaved handwriting. Save an editable .handfont.json backup to keep it or move it to another device.', helpNoteUnicode: 'A project holds up to 180 characters and 80,000 points. Characters outside the Unicode Basic Multilingual Plane, including many emoji, are not supported.', helpOffline: 'The release HTML contains the runtime code and does not make external network requests.',
           unsupported: count => `${count} character(s) are not supported, such as some emoji and control characters.`, limitReached: `Supports up to ${MAX_CHARS} drawable characters. The first ${MAX_CHARS} are used.`, noCharacters: 'Choose at least one character.', clearedGlyph: 'Cleared this character.', undoAction: 'Undo', restored: 'Restored.', projectReset: 'Started a new project.', newProjectTitle: 'Start a new project?', newProjectMessage: 'This removes the current handwriting and settings from local autosave.', cancel: 'Cancel', reset: 'Reset', downloaded: 'Saved the TTF.', autosaveFailed: 'Local autosave is unavailable. Use Save editable project to back up your work.', restoredProject: 'Restored your previous work.', restoreFailed: 'Saved work could not be loaded, so a clean project was opened.', pointLimit: 'This project reached the point limit. Reselect and clear handwriting you no longer need. Deselecting characters keeps their saved points.'
         }
@@ -3011,6 +3059,64 @@ SOFTWARE.</pre>
       });
 
       initialize();
+    })();
+  </script>
+  <script data-bk-info-actions>
+    // Only public build metadata belongs on the clipboard.
+    (() => {
+      'use strict';
+      const panel = document.querySelector('[data-bk-panel="help"]');
+      const about = panel.querySelector('[data-bk-about]');
+      const info = about.querySelector('[data-bk-info]');
+      const copy = info.querySelector('[data-bk-copy]');
+      const status = info.querySelector('[role="status"]');
+      const selection = info.querySelector('[data-bk-select]');
+      let action = 0;
+      const japanese = () => document.documentElement.lang.startsWith('ja');
+      function clearFeedback() {
+        action++;
+        selection.hidden = true;
+        selection.value = '';
+        status.textContent = '';
+      }
+      function showBuildTime() {
+        const stamp = about.querySelector('#builtAt, #buildDate, #buildTime, #appBuildUtc, #buildMeta, [data-bk-time]');
+        if (stamp) stamp.textContent = info.dataset.built;
+      }
+      about.addEventListener('toggle', () => {
+        if (about.open) showBuildTime();
+        else clearFeedback();
+      });
+      about.querySelector('summary').addEventListener('click', showBuildTime);
+      function resetAbout() {
+        clearFeedback();
+        about.open = false;
+        about.querySelectorAll('details[open]').forEach(node => { node.open = false; });
+      }
+      panel.addEventListener('close', resetAbout);
+      if (panel.tagName === 'DIV') {
+        new MutationObserver(() => {
+          if (!panel.getClientRects().length) resetAbout();
+        }).observe(panel, {attributes:true, attributeFilter:['hidden','class','style','aria-hidden']});
+      }
+      copy.addEventListener('click', async () => {
+        clearFeedback();
+        const current = action;
+        const {name, version, built, variant, revision} = info.dataset;
+        const text = [name, 'v' + version, built, variant, revision].filter(Boolean).join(' / ');
+        try {
+          await navigator.clipboard.writeText(text);
+          if (action === current) status.textContent = japanese() ? 'コピーしました' : 'Copied';
+        } catch {
+          if (action !== current || !about.open) return;
+          status.textContent = japanese() ? '選択した文字を手動でコピーしてください。' : 'Copy the selected text manually.';
+          selection.setAttribute('aria-label', japanese() ? 'バージョン情報' : 'Version info');
+          selection.value = text;
+          selection.hidden = false;
+          selection.focus();
+          selection.select();
+        }
+      });
     })();
   </script>
 </body>

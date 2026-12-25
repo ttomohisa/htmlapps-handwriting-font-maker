@@ -271,7 +271,15 @@ Async font generations use a monotonically increasing generation id invalidated 
 
 ## Shared mobile footer and Help metadata
 
-- Hide only the informational page footer at the existing 520px mobile-workflow breakpoint; preserve functional actions and navigation.
+- Hide only the informational page footer at 820px and below; preserve functional actions and navigation.
 - End the Help scroll body with the Browser Kitty “About this app” disclosure: version read from the app configuration, MIT License with its full text, and the actual UTC timestamp from the embedded build manifest (never the page-open time).
 - Clicking or tapping outside Help, pressing Escape or activating Close returns focus to Help. Clicking inside About or dragging across the dialog boundary must not dismiss it.
 - On desktop, the footer shows the version and license on the left and the public source link on the right. No additional app or build information is needed in the header.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
