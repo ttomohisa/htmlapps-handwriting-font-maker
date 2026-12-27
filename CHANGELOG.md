@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-28
+
+- Preserve the elapsed time of each stroke point when restoring an autosave or opening an editable backup. Older drawings with no recorded times still load without adding timestamps.
+
 ## Unreleased
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.

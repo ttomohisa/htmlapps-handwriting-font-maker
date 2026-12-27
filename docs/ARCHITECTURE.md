@@ -61,6 +61,8 @@ Native `dialog:modal` presence locks scrolling on both `html` and `body`, so dis
 
 ## Handwriting state boundaries
 
+- The shared project reader preserves each point’s optional relative time (`t` in milliseconds) on autosave and file restore. A legacy point without timing information remains untimed. Font geometry uses the original coordinates and pressure.
+
 - Persistent project data remains schema version 1: character order, font name, selection settings, drawing settings, current character, and normalized stroke points. Off-list drawings remain in the existing glyph map and survive selection changes, backups, and autosave restore. The 180-character cap applies to the union of active characters and retained drawing characters; all retained points count toward the unchanged 80,000-point cap. Selection/import rejects overflow instead of dropping drawings, and only active characters enter the TTF.
 - The All / Unfinished / Review filter is transient view state shared by the desktop list and mobile drawer. It derives visible glyphs from the original project order, stroke completion, and existing quality results; it is never serialized or used to change navigation order.
 - Active pointer strokes retain their originating glyph/project identity. Navigation, step changes, modal opening, cancellation, and lost pointer capture finish the collected points on that glyph; cancellation adds no synthetic endpoint. Clear Undo retains a project/glyph revision boundary so it cannot replace newer edits or restore into a different project. Restoration checks the project point budget before mutation.

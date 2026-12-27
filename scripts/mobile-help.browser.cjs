@@ -29,6 +29,16 @@ async function prepareApp(page,width,label){
  assert.equal(await page.locator('.mobile-bottom-bar').isVisible(),width<=520,label+': workflow bar retained');
  if(width<=520)assert.ok(await page.locator('.mobile-bottom-bar').evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;}),label+': functional bar fits viewport');
 }
+async function settleWritingLayout(page) {
+  // setStep resets scroll, then schedules scrollToMobileWriting, which positions the
+  // toolbar in the following frame. Measure on the first frame after that sequence.
+  await page.locator('#writePanel').waitFor({state:'visible'});
+  await page.evaluate(async () => {
+    for (let frame = 0; frame < 4; frame++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+  });
+}
 async function checkWritingDock(page,label){
  const r=await page.evaluate(()=>{
    const rect=selector=>document.querySelector(selector).getBoundingClientRect();
@@ -67,14 +77,14 @@ async function checkEditToolbar(page,label){
  assert.ok(geometry.buttons.every(button=>button.width>70&&button.height>=40),label+': edit buttons remain comfortable touch targets');
  assert.ok(geometry.buttons[0].right<geometry.buttons[1].left+2&&geometry.buttons[1].right<geometry.buttons[2].left+2,label+': no toolbar overlap');
  if(geometry.navTop-geometry.headerBottom>=geometry.toolbarBottom-geometry.toolbarTop+14){
-   assert.ok(geometry.toolbarTop>=geometry.headerBottom-2&&geometry.toolbarBottom<=geometry.navTop+2,label+': toolbar clears header and fixed navigation');
+   assert.ok(geometry.toolbarTop>=geometry.headerBottom-2&&geometry.toolbarBottom<=geometry.navTop+2,label+': toolbar clears header and fixed navigation '+JSON.stringify(geometry));
    assert.ok(geometry.buttons.every(button=>button.visible),label+': edit actions are not covered by overlays');
  }
  return geometry;
 }
 async function smoke(page,results,file){
  await page.locator('#setHiragana').uncheck();await page.locator('#customTextInput').fill('あの8B');await page.locator('#fontNameInput').fill('Synthetic Help Font');await page.locator('#startWritingButton').click();
- await page.waitForTimeout(120); // Allow the entry scroll to position the canvas.
+ await settleWritingLayout(page);
  const geometry=await checkWritingDock(page,'Mobile writing');
  await checkEditToolbar(page,'Mobile writing');
  if(geometry.canvasHeight<=geometry.navTop-geometry.headerBottom-18)
@@ -272,6 +282,7 @@ async function main() {
               if (file === 'dist/index.html' && language === 'ja') {
                 await page.locator('#mobileTabSetup').click();
                 await page.locator('#startWritingButton').click();
+                await settleWritingLayout(page);
                 await checkWritingDock(page, label + ': short viewport');
                 await checkEditToolbar(page, label + ': short viewport');
               }

@@ -147,6 +147,31 @@ function familyNames(bytes) {
 }
 const cases = [];
 function test(name, fn) { cases.push({ name, fn }); }
+test('saved stroke times survive schema-v1 restore, including zero and retained drawings', () => {
+  const h = harness();
+  const points = [
+    { x: 120, y: 150, p: .3, t: 0, pen: true },
+    { x: 170, y: 250, p: .8, t: 37.5, pen: true },
+    { x: 230, y: 320, p: .4, t: 1032, pen: false },
+    point(280, 330)
+  ];
+  const drawing = { strokes: [{points}] };
+  const saved = {schemaVersion: 1, chars: ['A'], glyphs: {A: drawing, B: drawing}};
+  const restored = h.run('normalizeImportedProject', clone(saved));
+  for (const key of ['A', 'B']) assert.deepEqual(clone(restored.glyphs[key].strokes[0].points), points);
+  const again = h.run('normalizeImportedProject', {...saved, glyphs: clone(restored.glyphs)});
+  assert.equal(again.totalPoints, 8);
+  assert.deepEqual(clone(again.glyphs.B.strokes[0].points), points);
+});
+test('legacy points and unavailable times remain untimed without losing stroke data', () => {
+  const h = harness();
+  for (const t of [undefined, null, '1234', -1, Infinity, NaN]) {
+    const points = [{...point(), t}];
+    const saved = {schemaVersion: 1, chars: ['A'], glyphs: {A: {strokes: [{points}]}}};
+    const restored = h.run('normalizeImportedProject', saved);
+    assert.deepEqual(clone(restored.glyphs.A.strokes[0].points), [point()]);
+  }
+});
 // Header regressions run against the real inline runtime in every release variant.
 for (const language of ['ja', 'en']) {
   test(`${language}: header language button shows the target code`, () => {
