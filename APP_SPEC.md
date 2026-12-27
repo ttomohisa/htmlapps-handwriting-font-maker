@@ -48,7 +48,7 @@
 ## 1. Product identity
 
 - **Name:** Handwriting Font Maker / 手書きフォントメーカー
-- **Version:** 1.2.1
+- **Version:** 1.2.2
 - **One-sentence purpose:** Write selected characters in the browser and export them as a TrueType font without uploading handwriting data.
 - **Primary users:** People who want a small personal handwriting font for documents, labels, prototypes, or web experiments.
 - **Release artifacts:** `dist/index.html` and `dist/index.self-extract.html`, with the root `handwriting-font-maker.html` generated as an exact readable-download alias
@@ -288,3 +288,7 @@ Async font generations use a monotonically increasing generation id invalidated 
 
 Preserve the elapsed time of each stroke point when restoring an autosave or opening an editable backup. Older drawings with no recorded times still load without adding timestamps.
 - Keep finite nonnegative elapsed milliseconds in the optional schema-v1 point field `t` across autosave and file import, including retained off-list glyphs. Preserve zero. Keep untimed points when time is absent or invalid. TTF geometry and project limits are unchanged.
+
+## v1.2.2 — Interaction requirements
+
+Autosave and reset no longer overwrite a project saved in another tab. A warning lets you save an editable copy of your work. Unreadable projects are no longer removed automatically. The character list and font preview now have separate, named regions.
