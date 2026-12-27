@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-28
+
+- Autosave and reset no longer overwrite a project saved in another tab. A warning lets you save an editable copy of your work. Unreadable projects are no longer removed automatically. The character list and font preview now have separate, named regions.
+
 ## 1.2.1 - 2026-12-28
 
 - Preserve the elapsed time of each stroke point when restoring an autosave or opening an editable backup. Older drawings with no recorded times still load without adding timestamps.

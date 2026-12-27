@@ -158,3 +158,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.2.1
 
 Preserve the elapsed time of each stroke point when restoring an autosave or opening an editable backup. Older drawings with no recorded times still load without adding timestamps.
+
+## v1.2.2
+
+Autosave and reset no longer overwrite a project saved in another tab. A warning lets you save an editable copy of your work. Unreadable projects are no longer removed automatically. The character list and font preview now have separate, named regions.

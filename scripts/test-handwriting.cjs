@@ -39,7 +39,10 @@ function harness(options = {}) {
   class Target {
     constructor() { this.listeners = new Map(); }
     addEventListener(type, callback) { if (!this.listeners.has(type)) this.listeners.set(type, []); this.listeners.get(type).push(callback); }
-    dispatch(type, properties = {}) {
+    removeEventListener(type, callback) {
+    if (this.listeners.has(type)) this.listeners.set(type, this.listeners.get(type).filter(fn => fn !== callback));
+  }
+  dispatch(type, properties = {}) {
       const event = { type, target: this, currentTarget: this, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...properties };
       for (const listener of this.listeners.get(type) || []) listener(event);
       return event;
@@ -408,6 +411,29 @@ for (const importedDrawn of [false,true]) test(`Import replacement rejects old g
 test('Import cancels a pending debounced old build before empty replacement', async () => { const h = setup(harness(), ['A'], { A: { strokes: [stroke(3)], redo: [] } }); h.run('scheduleFontGeneration'); await h.confirm(h.run('loadProjectFile', file(payload('Empty')))); await h.advance(400); assert.equal(h.faces.length, 0); assertInvalid(h); });
 test('Reset and import discard obsolete active pointer releases and Clear Undo', async () => { for (const operation of ['reset','import']) { const h = setup(harness(), ['A'], { A: { strokes: [stroke(3)], redo: [] } }); h.run('clearCurrent'); h.pointer('pointerdown'); h.pointer('pointermove', { clientX: 250 }); if (operation === 'reset') await h.confirm(h.run('resetProject')); else await h.confirm(h.run('loadProjectFile', file(payload('Replacement')))); h.pointer('pointerup', { clientX: 900 }); h.$('#appToastAction').click(); assert.equal(actualPoints(h.state), 0); assertCounter(h); } });
 test('Writing backup is available pending/failed TTF and includes active stroke', async () => { const h = setup(harness()); const backup = h.$('#saveProjectFileButtonWrite'); assert.equal(backup.disabled, false); assert.ok(backup.closest('[data-panel="write"]'), 'Backup lives on writing step'); h.$('#projectFilenameWrite').value = 'My / edited.ttf'; h.$('#projectFilenameWrite').dispatch('input'); h.pointer('pointerdown'); h.pointer('pointermove', { clientX: 250 }); backup.click(); assert.equal(h.downloads.length, 1); const saved = JSON.parse(await h.downloads[0].blob.text()); assert.equal(saved.glyphs.A.strokes[0].points.length, 2); assert.equal(h.downloads[0].name, 'My - edited.handfont.json'); assert.equal(saved.schemaVersion, 1); assert.equal(saved.glyphFilter, undefined); const pending = h.run('generatePreviewFont'); await h.advance(0); assertInvalid(h); backup.click(); assert.equal(h.downloads.length, 2); h.faces.at(-1).reject(); await pending; assertInvalid(h); backup.click(); assert.equal(h.downloads.length, 3); const normalized = h.run('normalizeImportedProject', saved); assert.equal(normalized.totalPoints, 2); });
+test('An older tab can export a draft without replacing newer strokes on save or exit', async () => {
+  const storage = new Map(), first = setup(harness({storage})), second = setup(harness({storage}));
+  first.draw(); await first.advance(180);
+  const saved = [...storage];
+  second.state.currentIndex = 1;
+  second.draw(); await second.advance(180);
+  assert.equal(second.$('#projectWarning').hidden, false);
+  assert.equal(second.$('#autosaveStatus').textContent, 'Unsaved');
+  second.$('#saveDraftCopy').click();
+  const draft = JSON.parse(await second.downloads[0].blob.text());
+  assert.equal(draft.glyphs.B.strokes.length, 1);
+  second.run('flushProject');
+  assert.deepEqual([...storage], saved);
+  assert.equal(harness({storage}).state.glyphs.A.strokes.length, 1);
+});
+test('An unreadable saved project stays intact when the page closes', () => {
+  const key = 'browser-kitty-handwriting-font-maker-v0.1';
+  const storage = new Map([[key,'{broken']]);
+  const h = harness({storage});
+  h.run('flushProject');
+  assert.equal(storage.get(key),'{broken');
+});
+
 test('Backup survives unavailable localStorage and reload recovers a saved project', async () => { const blocked = setup(harness({ storageFails: true })); blocked.draw(); await blocked.advance(180); blocked.$('#saveProjectFileButtonWrite').click(); assert.equal(blocked.downloads.length, 1); const payload = JSON.parse(await blocked.downloads[0].blob.text()); assert.equal(payload.glyphs.A.strokes.length, 1); const storage = new Map(), h = setup(harness({ storage })); h.draw(); await h.advance(180); const reloaded = harness({ storage }); assert.equal(reloaded.state.glyphs.A.strokes.length, 1); assert.equal(reloaded.state.totalPoints, 3); });
 test('Shared All/Unfinished/Review filters preserve selection, order and counts', () => { const h = setup(harness(), ['A','B','C'], { A: { strokes: [stroke(3)], redo: [] }, C: { strokes: [stroke(2)], redo: [] } }); h.state.quality.C = { warning:true, warningSizes:[16], sizes:[] }; h.run('refreshGlyphListState');
   const expected = { all: ['A','B','C'], unfinished:['B'], review:['C'] };
